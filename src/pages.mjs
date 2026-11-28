@@ -81,7 +81,7 @@ function layout({ path, title, description, content, isHome = false }) {
       <a class="header-quote" href="${enquiryLink}">Discuss a project</a>
     </div>
   </header>
-  <main id="main">${inCompany ? `<nav class="frame company-nav" aria-label="Company"><span>Company</span>${companyNav.map(([label, href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>` : ''}${content}<span class="footer-reveal-trigger" data-footer-trigger aria-hidden="true"></span></main>
+  <main id="main">${inCompany ? `<nav class="frame company-nav" aria-label="Company">${companyNav.map(([label, href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>` : ''}${content}<span class="footer-reveal-trigger" data-footer-trigger aria-hidden="true"></span></main>
   </div>
   <footer class="site-footer" id="footer" data-typewriter>
     <div class="frame footer-grid">
@@ -91,7 +91,7 @@ function layout({ path, title, description, content, isHome = false }) {
         ${[['Products','/products/'], ['Manufacturing','/capabilities/'], ['Projects','/projects/'], ['Resources','/resources/'], ['Company','/about/'], ['CSR','/about/csr/']].map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
       </nav>
       <a class="footer-brand" href="/" aria-label="Samcon home">SAMCON</a>
-      <div class="footer-contact"><p class="footer-label">Let’s talk power</p><a class="footer-email" href="mailto:${company.email}">${company.email}</a>${path !== '/contact/' ? `<a class="footer-enquiry" href="${enquiryLink}">Discuss your project</a>` : '<a class="footer-enquiry" href="#enquiry">Prepare your enquiry</a>'}</div>
+      <div class="footer-contact"><a class="footer-email" href="mailto:${company.email}">${company.email}</a>${path !== '/contact/' ? `<a class="footer-enquiry" href="${enquiryLink}">Discuss your project</a>` : '<a class="footer-enquiry" href="#enquiry">Prepare your enquiry</a>'}</div>
       <div class="footer-bottom"><span>${company.name}</span><a href="#top">Back to top</a></div>
     </div>
   </footer>
@@ -129,7 +129,6 @@ function breadcrumb(links, page) {
 function pageIntro(name, title, description, links = []) {
   return `<section class="frame page-intro" data-typewriter>
     ${links.length ? breadcrumb(links, name) : ''}
-    <p class="eyebrow">${escape(name === 'Capabilities' ? 'Manufacturing' : name === 'About' ? 'The company' : name)}</p>
     <h1>${escape(title)}</h1>
     <p class="lead">${escape(description)}</p>
   </section>`;
@@ -149,28 +148,29 @@ function homePage() {
   return `<section class="landing" data-typewriter aria-labelledby="home-title">
     <figure class="landing-atmosphere"><img src="/assets/home-atmosphere.webp" srcset="/assets/home-atmosphere-960.webp 960w, /assets/home-atmosphere.webp 1774w" sizes="100vw" width="1774" height="887" alt="Conceptual electrical manufacturing hall with steel framing, machinery and switchgear assemblies" fetchpriority="high" decoding="async"></figure>
     <div class="frame landing-content">
-      <p class="eyebrow">Electrical control panels</p>
-      <h1 id="home-title"><span>Power.</span><br>Under control.</h1>
-      <div class="landing-summary"><p>From incoming power to the last motor feeder. Electrical panel systems engineered around your application, built in Asangaon, India.</p><div class="hero-actions">${button('Explore panels', '/products/')}<a class="text-link" href="/contact/#enquiry">Discuss a project</a></div></div>
+      <h1 id="home-title">Industrial<br>control panels.</h1>
+      <div class="landing-summary"><p>We design and manufacture electrical panels for power distribution, motor control and industrial applications in Asangaon, India.</p><div class="hero-actions">${button('Explore panels', '/products/')}<a class="text-link" href="/contact/#enquiry">Discuss a project</a></div></div>
     </div>
     <div class="frame landing-bottom"><p>Engineering since 1998</p><a href="#panel-range">Find your panel</a></div>
     <p class="hero-image-note">Conceptual industrial scene</p>
   </section>
-  <section class="frame panel-range section-spacing" id="panel-range" aria-labelledby="range-heading">
-    <div class="section-heading section-heading--split" data-typewriter><div><p class="eyebrow">The panel range</p><h2 id="range-heading">Built around<br>your application.</h2></div><p class="lead">Nine panel families. One place to find the right starting point for your power and control requirements.</p></div>
-    <div class="range-directory">${groups.map(group => `<section class="range-row" data-typewriter><h3><a href="/products/?group=${group.id}">${group.name}</a></h3><p>${group.summary}</p><ul>${products.filter(product => product.group === group.id).map(product => `<li><a href="${productPath(product)}" data-product-preview data-preview-image="/assets/products/${product.slug}-720.webp" data-preview-name="${escape(product.name)}" data-preview-description="${escape(product.summary)}">${escape(product.name)}</a></li>`).join('')}</ul></section>`).join('')}</div>
+  <section class="panel-range section-spacing" id="panel-range" aria-labelledby="range-heading">
+    <div class="frame section-heading section-heading--split" data-typewriter><div><h2 id="range-heading">Electrical panels<br>by application</h2></div><p class="lead">Choose from nine panel types for power distribution, motor control, solar, HVAC and generator systems.</p></div>
+    <div class="range-directory">${groups.map(group => `<section class="range-row"><div class="frame range-category" data-typewriter><h3><a href="/products/?group=${group.id}">${group.name}</a></h3><p>${group.summary}</p></div><ul>${products.filter(product => product.group === group.id).map(product => `<li><a href="${productPath(product)}" data-product-preview data-preview-image="/assets/products/${product.slug}-720.webp" data-preview-name="${escape(product.name)}" ><span class="frame">${escape(product.name)}</span></a></li>`).join('')}</ul></section>`).join('')}</div>
     <aside class="product-preview" id="product-preview" data-product-preview-card role="region" aria-label="Product preview" hidden>
-      <button class="preview-close" type="button" data-preview-close aria-label="Close product preview">Close</button>
-      <img data-preview-image src="/assets/products/drawout-panels-720.webp" width="720" height="540" alt="" decoding="async">
-      <div class="preview-copy"><strong data-preview-title></strong><p data-preview-description></p><a class="text-link" data-preview-link href="/products/">View panel</a></div>
+      <div class="preview-media"><img data-preview-image width="720" height="540" alt="" decoding="async"><img data-preview-image width="720" height="540" alt="" decoding="async"></div>
     </aside>
   </section>
-  <section class="manufacturing-band section-spacing" aria-labelledby="manufacturing-title"><div class="frame manufacturing-inner"><div data-typewriter><p class="eyebrow">Made at Samcon</p><h2 id="manufacturing-title">Considered.<br>Inside and out.</h2><a class="text-link" href="/capabilities/">Our manufacturing process</a></div><div class="process-list"><section data-typewriter><h3>Enclosure</h3><p>CNC sheet metal fabrication shapes the panel around its layout, installation and service access.</p></section><section data-typewriter><h3>Assembly</h3><p>Busbars, switchgear and motor feeders come together around the electrical design.</p></section><section data-typewriter><h3>Testing</h3><p>Dimensional, functional and insulation checks support the configured assembly.</p></section></div></div></section>
-  <section class="frame home-projects section-spacing" aria-labelledby="applications-title"><div class="section-heading section-heading--split" data-typewriter><div><p class="eyebrow">Project references</p><h2 id="applications-title">Across industries.</h2></div><a class="text-link" href="/projects/">Explore project references</a></div><div class="reference-list">${projectReferences.map(([name, sector]) => `<div data-typewriter><h3>${name}</h3><p>${sector}</p></div>`).join('')}</div></section>`;
+  <section class="manufacturing-band section-spacing" aria-labelledby="manufacturing-title"><div class="frame manufacturing-inner"><div class="manufacturing-intro" data-typewriter><h2 id="manufacturing-title">Panel manufacturing<br>and testing</h2><p class="manufacturing-lead">Enclosure fabrication, busbar assembly and electrical checks at our Asangaon facility.</p><a class="text-link" href="/capabilities/">Our manufacturing process</a></div><div class="process-list">${[
+    ['Enclosure', 'CNC sheet metal fabrication shapes the panel around its layout, installation and service access.', studies[2]],
+    ['Assembly', 'Busbars, switchgear and motor feeders come together around the electrical design.', studies[0]],
+    ['Testing', 'Dimensional, functional and insulation checks support the configured assembly.', null],
+  ].map(([name, description, study]) => `<section class="process-step"><div data-typewriter><h3>${name}</h3><p>${description}</p></div>${study ? `<figure class="process-detail">${studyImage(study)}<figcaption>${study.caption}</figcaption></figure>` : ''}</section>`).join('')}</div></div></section>
+  <section class="frame home-projects section-spacing" aria-labelledby="applications-title"><div class="section-heading section-heading--split" data-typewriter><div><h2 id="applications-title">Client project<br>references</h2></div><p class="lead">Panel projects in automotive manufacturing, engineering and process industries.</p></div><div class="client-grid">${projectReferences.map(([name, sector], index) => `<article class="client-reference"><div class="client-logo"><img src="/assets/clients/${['fiat', 'bhel', 'bpcl'][index]}.png" alt="${['Fiat', 'BHEL', 'Bharat Petroleum'][index]}" loading="lazy" decoding="async"></div><div data-typewriter><h3>${name}</h3><p>${sector}</p></div></article>`).join('')}</div><div class="client-section-bottom"><p>From Samcon’s published project references.</p><a class="text-link" href="/projects/">Explore project references</a></div></section>`;
 }
 
 function catalogPage() {
-  return `${pageIntro('Products', 'The right panel.\nFor your purpose.', 'Explore power distribution, motor control and application-specific panels. Start with your application, then review the configuration.')}
+  return `${pageIntro('Products', 'Electrical control panels', 'Browse nine panel types for power distribution, motor control, solar, HVAC and generator systems.')}
   <div class="frame catalog catalog-directory">
     <div class="filters" role="group" aria-labelledby="category-label" data-filters hidden>
       <strong id="category-label">Browse by application</strong>
@@ -198,7 +198,6 @@ const manufacturerImages = {
 };
 
 function productPage(product) {
-  const group = groups.find(({ id }) => id === product.group);
   const isFlagship = product.slug === 'pcc-mcc';
   const ordered = groups.flatMap(group => products.filter(item => item.group === group.id));
   const index = ordered.indexOf(product);
@@ -211,7 +210,6 @@ function productPage(product) {
       </details>
     </nav></div>
     <div class="product-copy" data-typewriter>
-        <span class="eyebrow">${group.name}</span>
         <h1>${escape(product.title)}</h1>
         <div class="product-summary"><p class="lead">${escape(product.summary)}</p>${button('Discuss this panel', productQuote(product))}</div>
     </div>
@@ -220,7 +218,7 @@ function productPage(product) {
         <div>${productImage(product, { priority: true })}</div>
         <button class="image-open" type="button" data-image-open hidden>Enlarge image</button>
         <figcaption>${escape(product.name)}<span>Concept render</span></figcaption>
-      </figure><div class="product-at-a-glance" data-typewriter><h2>At a glance</h2><dl>${product.specs.slice(0, 3).map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><a class="text-link" href="#configuration">Explore the configuration</a></div>
+      </figure><div class="product-at-a-glance" data-typewriter><h2>Panel specifications</h2><dl>${product.specs.slice(0, 3).map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><a class="text-link" href="#configuration">Explore the configuration</a></div>
     </div>
   </section>
   <dialog class="image-view" aria-label="${escape(product.name)} image viewer"><header><strong>${escape(product.name)}</strong><form method="dialog"><button autofocus>Close ×</button></form></header><img alt=""><p></p></dialog>
@@ -228,7 +226,7 @@ function productPage(product) {
   <section class="frame product-config section-spacing" id="configuration" aria-labelledby="config-title">
     <div data-typewriter class="${isFlagship ? 'spec-panel spec-panel--technical' : 'spec-panel'}">
       <div class="spec-copy">
-        <h2 id="config-title">Configuration overview</h2>
+        <h2 id="config-title">Panel configuration</h2>
         <dl class="spec-list">${product.specs.map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
         <p>Confirm ratings, dimensions and enclosure requirements for your project.</p>
       </div>
@@ -256,7 +254,7 @@ function capabilitiesPage() {
     ['Busbar fabrication and panel assembly', 'Samcon describes busbar punching and bending, panel finishing, and assembly. Confirm the conductor arrangement, cable entry and access for maintenance.'],
     ['Inspection and testing', 'Samcon’s PCC/MCC documentation describes dimensional, functional and insulation checks. Discuss applicable test scope and witness requirements for the configured assembly.'],
   ];
-  return `${pageIntro('Capabilities', 'From sheet steel.\nTo switchboard.', 'Enclosure fabrication, busbar assembly and testing. A coordinated process at Asangaon, built around your project’s electrical design.')}
+  return `${pageIntro('Capabilities', 'Panel manufacturing\nand testing', 'Enclosure fabrication, busbar assembly and electrical testing at Samcon’s Asangaon facility.')}
   <div class="frame feature-layout">
     <div class="editorial-list">${capabilities.map(([heading, description]) => `<section data-typewriter><h2>${heading}</h2><p>${description}</p></section>`).join('')}</div>
     <figure class="feature-image">
@@ -272,7 +270,7 @@ function capabilitiesPage() {
 }
 
 function projectsPage() {
-  return `${pageIntro('Projects', 'Powering different\npossibilities.', 'A selection of organisations across automotive manufacturing, engineering and process industries, from Samcon’s published project references.')}
+  return `${pageIntro('Projects', 'Client project references', 'A selection of organisations across automotive manufacturing, engineering and process industries, from Samcon’s published project references.')}
   <section class="frame project-records" data-typewriter aria-label="Selected project references">
     <table><thead><tr><th scope="col">Organisation</th><th scope="col">Sector</th></tr></thead><tbody>${projectReferences.map(([name, industry]) => `<tr><th scope="row">${name}</th><td>${industry}</td></tr>`).join('')}</tbody></table>
     <div class="supporting-links actions"><a class="text-link" href="${company.projects}">View Samcon’s project list</a><a class="text-link" href="${company.gallery}">View completed panel photographs</a></div>
@@ -281,7 +279,7 @@ function projectsPage() {
 }
 
 function resourcesPage() {
-  return `${pageIntro('Resources', 'Details that\nmove projects.', 'Brochures for equipment selection. A manual for installation and handling. Find the information you need for your next step.')}
+  return `${pageIntro('Resources', 'Brochures and\ninstallation guides', 'Download product brochures and the panel installation and handling manual.')}
   <div class="frame resource-list">
     ${['Brochures', 'Installation'].map(section => `<section class="library-group" data-typewriter><h2>${section}</h2><div>${resources.filter(doc => doc.section === section).map(({title,line,url}) => `<a class="library-file" href="${escape(url)}"><div><h3>${escape(title)}</h3><p>${escape(line)}</p></div><span>View PDF</span></a>`).join('')}</div></section>`).join('')}
     <p class="media-note">Confirm the applicable document and revision for your project with Samcon.</p>
@@ -290,7 +288,7 @@ function resourcesPage() {
 }
 
 function aboutPage() {
-  return `${pageIntro('About', 'Engineering\nwith intent.', 'Samcon Industrial Controls. Designing and manufacturing electrical panel systems in Maharashtra since 1998.')}
+  return `${pageIntro('About', 'About Samcon\nIndustrial Controls', 'Samcon Industrial Controls. Designing and manufacturing electrical panel systems in Maharashtra since 1998.')}
   <div class="frame story-layout">
     <section class="editorial-list">
       <div data-typewriter><h2>Panel engineering since 1998</h2><p>Samcon works across power distribution, engineering, HVAC and process industries.</p><a class="text-link" href="/projects/">See project references</a></div>
@@ -303,7 +301,7 @@ function aboutPage() {
 }
 
 function csrPage() {
-  return `${pageIntro('CSR', 'Responsibility.\nBeyond the panel.', 'Access Samcon’s published corporate social responsibility information, or speak with the company for current details.', [['About', '/about/']])}
+  return `${pageIntro('CSR', 'Corporate social\nresponsibility', 'Access Samcon’s published corporate social responsibility information, or speak with the company for current details.', [['About', '/about/']])}
   <section class="frame supporting-links actions">
     <a class="button button--secondary" href="https://www.sme.in/samconicpl/CSR.html">Published CSR information</a>
     <a class="text-link" href="/contact/">Contact Samcon</a>
@@ -311,11 +309,11 @@ function csrPage() {
 }
 
 function contactPage() {
-  return `${pageIntro('Contact', 'Your project.\nLet’s begin.', 'Tell us what you’re building. Share your application and panel requirements to start a conversation with Samcon.')}
+  return `${pageIntro('Contact', 'Request a panel quote', 'Share your panel type, application and project requirements with Samcon’s sales team.')}
   <div class="frame contact-layout" id="enquiry">
     <div class="contact-main">
       <form class="enquiry-form" data-enquiry data-recipient="${company.email}" hidden>
-        <div class="form-heading"><h2>Project enquiry</h2><p>Prepare an email to the Samcon sales team. You can review it before sending.</p></div>
+        <div class="form-heading"><h2>Project details</h2><p>Prepare an email to the Samcon sales team. You can review it before sending.</p></div>
         <div class="form-grid">
           <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
           <label>Company<input name="company" autocomplete="organization" maxlength="120" required></label>

@@ -57,7 +57,7 @@ Use the proposed header labels in the research brief. The quote button opens Con
 
 ## Current visual direction
 
-The November 2026 redesign uses a white canvas, oversized Roboto headings and Lora body typography and open layouts. The homepage leads with a full-width electrical manufacturing scene behind “Power. Under control.”, white supporting copy and clear product/project actions, followed by an application-based directory of all nine panel families, a manufacturing explanation and project references. Sections contain navigation, equipment information or a clear next action; there are no ornamental grids, counters, badges or continuously moving elements.
+The November 2026 redesign uses a white canvas, oversized Roboto headings and Lora body typography and open layouts. The homepage leads with a full-width electrical manufacturing scene behind “Industrial control panels.”, white supporting copy and clear product/project actions, followed by an application-based directory of all nine panel families, a manufacturing explanation and project references. Sections contain navigation, equipment information or a clear next action; there are no ornamental grids, counters, badges or continuously moving elements.
 
 ### Palette and typography
 
@@ -81,7 +81,7 @@ Only homepage editorial groups and the shared footer use character-by-character 
 
 The footer keeps the reference’s spacious composition with a red surface and entirely black text, including its oversized SAMCON home-link. Header and main content form an opaque cover that scrolls away from a bottom-sticky footer when the footer fits the viewport. Taller phone/zoom layouts and reduced-motion views use normal document flow so all links remain reachable. Footer typing starts when the main content uncovers it. A main-end marker and an uncovered-geometry check cover ordinary scrolling, fast jumps and restored scroll positions. Direct footer links wait for the original intro and font layout before moving to the end of the content cover.
 
-Homepage product copy is red. Individual product links open a small equipment preview on hover or keyboard focus; touch views use a compact bottom card with a dedicated View panel action and a close control. Escape, outside interaction, scrolling and resizing dismiss the preview. The generated homepage atmosphere and its final prompt are documented in `references/home-atmosphere.md`; it depicts a conceptual manufacturing hall rather than an actual Samcon facility. The homepage header overlays the hero, then returns to its standard white style as the visitor scrolls into the content.
+Homepage product names alone use red, with charcoal category headings and grey descriptions. The application directory uses page-wide product link strips and image-only square equipment previews. Desktop previews sit 72px away from the pointer, follow a 90ms delayed pointer trail with time-based 180ms easing, and crossfade equipment images. The preview ignores pointer events. Keyboard focus opens the same image without trapping Tab. Touch views use a compact square at the bottom right: tap a row to preview, tap again to navigate, or tap outside to dismiss. The manufacturing section pairs enclosure and busbar material studies with their relevant process steps. Selected client references use authentic Fiat, BHEL and Bharat Petroleum logos, with provenance in references/client-logos.md. Escape, outside interaction, scrolling and resizing dismiss the preview. The generated homepage atmosphere and its final prompt are documented in `references/home-atmosphere.md`; it depicts a conceptual manufacturing hall rather than an actual Samcon facility. The homepage header overlays the hero, then returns to its standard white style as the visitor scrolls into the content.
 
 ## Product research and generated imagery
 
@@ -187,3 +187,7 @@ Use case: product-mockup. Generate one original high-definition photorealistic 3
 - **intelligent-motor-control-center**. Retouch the supplied industrial catalogue concept of a two-bay enclosed intelligent motor control cabinet. Preserve the cabinet silhouette and the important small operator screen over modular compartments. Replace the visible factory with a clean, seamless pale cool-white studio floor and background with a soft grounded shadow. Give the isolated catalog product a very slight three-quarter view, high-definition cool light gray matte powder-coated metal, and clear even margins on all four edges in 4:3 framing. Make screen artwork abstract, remove any legible numbers or letters, no scenery, logo, readable text, or new controls.
 
 </details>
+
+### Copy clarity
+
+Headings name the content directly across the homepage and inner pages. Small labels above headings, repeated product preview instructions, duplicate manufacturing links and the footer slogan have been removed. Useful navigation, form labels and image provenance remain.

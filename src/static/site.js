@@ -405,27 +405,21 @@ const productPreview = document.querySelector('[data-product-preview-card]');
 const previewTriggers = [...document.querySelectorAll('.home-page a[data-product-preview]')];
 
 if (productPreview && previewTriggers.length) {
-  const image = productPreview.querySelector('[data-preview-image]');
-  const title = productPreview.querySelector('[data-preview-title]');
-  const description = productPreview.querySelector('[data-preview-description]');
-  const productLink = productPreview.querySelector('[data-preview-link]');
-  const closeButton = productPreview.querySelector('[data-preview-close]');
+  const images = [...productPreview.querySelectorAll('[data-preview-image]')];
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const smallViewport = matchMedia('(max-width: 47.99rem)');
   let activeTrigger = null;
   let closeTimer = null;
+  let hideTimer = null;
   let inputMode = 'keyboard';
   let suppressFocus = false;
-
-  productPreview.id ||= 'product-preview';
-  productPreview.setAttribute('role', 'region');
-  productPreview.setAttribute('aria-label', 'Product preview');
-  productPreview.hidden = true;
-
-  function cancelPreviewClose() {
-    clearTimeout(closeTimer);
-    closeTimer = null;
-  }
+  let motionFrame = null;
+  let currentPosition = null;
+  let targetPosition = null;
+  let pointerTrail = [];
+  let lastFrame = 0;
+  let imageRequest = 0;
+  let displayedImage = images[0];
 
   function unlinkPreview(trigger) {
     if (!trigger) return;
@@ -436,14 +430,19 @@ if (productPreview && previewTriggers.length) {
   }
 
   function closePreview(restoreFocus = false) {
-    cancelPreviewClose();
+    clearTimeout(closeTimer);
     const trigger = activeTrigger;
-    if (!trigger && productPreview.hidden) return;
-    restoreFocus ||= productPreview.contains(document.activeElement);
     activeTrigger = null;
     unlinkPreview(trigger);
     productPreview.classList.remove('is-open');
-    productPreview.hidden = true;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      productPreview.hidden = true;
+      cancelAnimationFrame(motionFrame);
+      motionFrame = null;
+      currentPosition = null;
+      pointerTrail = [];
+    }, textMotionPreference.matches ? 0 : 280);
     if (restoreFocus && trigger) {
       suppressFocus = true;
       trigger.focus({ preventScroll: true });
@@ -451,95 +450,128 @@ if (productPreview && previewTriggers.length) {
     }
   }
 
-  function queuePreviewClose() {
-    cancelPreviewClose();
-    closeTimer = setTimeout(() => {
-      closeTimer = null;
-      if (!activeTrigger?.contains(document.activeElement) && !productPreview.contains(document.activeElement)) closePreview();
-    }, 160);
-  }
-
-  function queueHoverPreviewClose(event) {
-    if (event.pointerType === 'mouse' && finePointer.matches) queuePreviewClose();
+  function followPointer(now) {
+    // Read pointer positions a little late, then ease toward them independently of frame rate.
+    while (pointerTrail.length && pointerTrail[0].time <= now - 90) {
+      targetPosition = pointerTrail.shift().position;
+    }
+    const elapsed = Math.min(now - lastFrame || 16, 40);
+    lastFrame = now;
+    const ease = textMotionPreference.matches ? 1 : 1 - Math.exp(-elapsed / 180);
+    const dx = targetPosition.left - currentPosition.left;
+    const dy = targetPosition.top - currentPosition.top;
+    currentPosition.left += dx * ease;
+    currentPosition.top += dy * ease;
+    productPreview.style.left = `${currentPosition.left.toFixed(2)}px`;
+    productPreview.style.top = `${currentPosition.top.toFixed(2)}px`;
+    motionFrame = pointerTrail.length || Math.abs(dx) + Math.abs(dy) > .3
+      ? requestAnimationFrame(followPointer) : null;
   }
 
   function positionPreview(trigger, pointer) {
     const bottom = !finePointer.matches || smallViewport.matches;
     productPreview.classList.toggle('is-bottom', bottom);
     if (bottom) {
+      cancelAnimationFrame(motionFrame);
+      motionFrame = null;
+      currentPosition = null;
+      pointerTrail = [];
       productPreview.style.removeProperty('left');
       productPreview.style.removeProperty('top');
       return;
     }
     const margin = 16;
-    const gap = 22;
+    const gap = 72;
     const bounds = trigger.getBoundingClientRect();
-    const card = productPreview.getBoundingClientRect();
-    let left = pointer ? pointer.clientX + gap : bounds.right + gap;
-    let top = pointer ? pointer.clientY + gap : bounds.top;
-    if (left + card.width > innerWidth - margin) left = (pointer ? pointer.clientX : bounds.left) - card.width - gap;
-    if (top + card.height > innerHeight - margin) top = (pointer ? pointer.clientY : bounds.bottom) - card.height - gap;
-    left = Math.max(margin, Math.min(left, innerWidth - card.width - margin));
-    top = Math.max(margin, Math.min(top, innerHeight - card.height - margin));
-    productPreview.style.left = `${Math.round(left)}px`;
-    productPreview.style.top = `${Math.round(top)}px`;
+    const width = productPreview.offsetWidth;
+    const height = productPreview.offsetHeight;
+    const x = pointer ? pointer.clientX : bounds.left + bounds.width / 2;
+    const y = pointer ? pointer.clientY : bounds.top;
+    let left = x + gap;
+    let top = y + 40;
+    if (left + width > innerWidth - margin) left = x - width - gap;
+    if (top + height > innerHeight - margin) top = y - height - 40;
+    const position = {
+      left: Math.max(margin, Math.min(left, innerWidth - width - margin)),
+      top: Math.max(margin, Math.min(top, innerHeight - height - margin)),
+    };
+    const now = performance.now();
+    if (!currentPosition || !pointer || textMotionPreference.matches) {
+      currentPosition = { ...position };
+      targetPosition = position;
+      pointerTrail = [];
+    } else {
+      pointerTrail.push({ time: now, position });
+    }
+    if (!motionFrame) {
+      lastFrame = now;
+      motionFrame = requestAnimationFrame(followPointer);
+    }
+  }
+
+  function showPreviewImage(trigger) {
+    const request = ++imageRequest;
+    if (displayedImage.getAttribute('src') === trigger.dataset.previewImage) return;
+    const nextImage = images.find(item => item !== displayedImage);
+    nextImage.onload = () => {
+      if (request !== imageRequest) return;
+      displayedImage.classList.remove('is-current');
+      displayedImage.alt = '';
+      nextImage.alt = trigger.dataset.previewName;
+      nextImage.classList.add('is-current');
+      displayedImage = nextImage;
+    };
+    nextImage.src = trigger.dataset.previewImage;
   }
 
   function openPreview(trigger, pointer) {
-    cancelPreviewClose();
+    clearTimeout(closeTimer);
+    clearTimeout(hideTimer);
     if (activeTrigger !== trigger) unlinkPreview(activeTrigger);
     activeTrigger = trigger;
-    image.src = trigger.dataset.previewImage;
-    image.alt = trigger.dataset.previewName;
-    title.textContent = trigger.dataset.previewName;
-    description.textContent = trigger.dataset.previewDescription;
-    productLink.href = trigger.href;
-    const describedBy = new Set((trigger.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
-    describedBy.add(productPreview.id);
-    trigger.setAttribute('aria-describedby', [...describedBy].join(' '));
+    showPreviewImage(trigger);
+    productPreview.setAttribute('aria-label', `${trigger.dataset.previewName} product preview`);
+    const ids = new Set((trigger.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+    ids.add(productPreview.id);
+    trigger.setAttribute('aria-describedby', [...ids].join(' '));
     productPreview.hidden = false;
-    productPreview.classList.add('is-open');
     positionPreview(trigger, pointer);
+    requestAnimationFrame(() => {
+      if (activeTrigger) productPreview.classList.add('is-open');
+    });
   }
-
-  const previewFocusables = () => [...productPreview.querySelectorAll('a[href], button:not([disabled]), [tabindex]')]
-    .filter(element => element.tabIndex >= 0 && element.getClientRects().length);
 
   for (const trigger of previewTriggers) {
     trigger.addEventListener('pointerdown', event => { inputMode = event.pointerType; });
     trigger.addEventListener('pointerenter', event => {
-      if (finePointer.matches && event.pointerType === 'mouse') openPreview(trigger, event);
+      if (finePointer.matches && !smallViewport.matches && event.pointerType === 'mouse') {
+        inputMode = 'mouse';
+        openPreview(trigger, event);
+      }
     });
     trigger.addEventListener('pointermove', event => {
-      if (activeTrigger === trigger && finePointer.matches && event.pointerType === 'mouse') positionPreview(trigger, event);
+      if (activeTrigger === trigger && finePointer.matches && !smallViewport.matches && event.pointerType === 'mouse') {
+        inputMode = 'mouse';
+        positionPreview(trigger, event);
+      }
     });
-    trigger.addEventListener('pointerleave', queueHoverPreviewClose);
+    trigger.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || !finePointer.matches || smallViewport.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (inputMode !== 'keyboard') closePreview();
+      }, 100);
+    });
     trigger.addEventListener('focus', () => {
-      const keyboardOrDesktopMouse = inputMode === 'keyboard' || (inputMode === 'mouse' && finePointer.matches && !smallViewport.matches);
-      if (!suppressFocus && keyboardOrDesktopMouse) openPreview(trigger);
+      if (!suppressFocus && inputMode === 'keyboard') openPreview(trigger);
     });
-    trigger.addEventListener('focusout', queuePreviewClose);
-    trigger.addEventListener('keydown', event => {
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        openPreview(trigger);
-        previewFocusables()[0]?.focus({ preventScroll: true });
-        return;
-      }
-      if (activeTrigger !== trigger || productPreview.hidden) return;
-      if (event.key === 'Tab' && !event.shiftKey) {
-        event.preventDefault();
-        previewFocusables()[0]?.focus({ preventScroll: true });
-      }
+    trigger.addEventListener('blur', () => {
+      if (activeTrigger === trigger && inputMode === 'keyboard') closePreview();
     });
     trigger.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const touchClick = event.detail > 0 && (inputMode === 'touch' || inputMode === 'pen' || !finePointer.matches || smallViewport.matches);
-      if (!touchClick) {
-        closePreview();
-        return;
-      }
-      if (activeTrigger !== trigger) {
+      if (touchClick && activeTrigger !== trigger) {
         event.preventDefault();
         openPreview(trigger);
       } else {
@@ -547,34 +579,8 @@ if (productPreview && previewTriggers.length) {
       }
     });
   }
-
-  productPreview.addEventListener('pointerenter', cancelPreviewClose);
-  productPreview.addEventListener('pointerleave', queueHoverPreviewClose);
-  productPreview.addEventListener('focusin', cancelPreviewClose);
-  productPreview.addEventListener('focusout', event => {
-    if (!productPreview.contains(event.relatedTarget) && !activeTrigger?.contains(event.relatedTarget)) queuePreviewClose();
-  });
-  productPreview.addEventListener('keydown', event => {
-    if (event.key !== 'Tab' || !activeTrigger) return;
-    const focusables = previewFocusables();
-    if (event.shiftKey && document.activeElement === focusables[0]) {
-      event.preventDefault();
-      activeTrigger.focus({ preventScroll: true });
-    } else if (!event.shiftKey && document.activeElement === focusables.at(-1)) {
-      const links = [...document.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]')]
-        .filter(element => !productPreview.contains(element) && element.tabIndex >= 0 && element.getClientRects().length);
-      const next = links[links.indexOf(activeTrigger) + 1];
-      if (next) {
-        event.preventDefault();
-        closePreview();
-        next.focus();
-      }
-    }
-  });
-  productLink.addEventListener('click', () => closePreview());
-  closeButton.addEventListener('click', () => closePreview(true));
   document.addEventListener('pointerdown', event => {
-    if (activeTrigger && !activeTrigger.contains(event.target) && !productPreview.contains(event.target)) closePreview();
+    if (activeTrigger && !activeTrigger.contains(event.target)) closePreview();
   });
   document.addEventListener('keydown', event => {
     inputMode = 'keyboard';
@@ -584,10 +590,8 @@ if (productPreview && previewTriggers.length) {
     }
   }, { capture: true });
   window.addEventListener('scroll', () => {
-    const keyboardFocusWithin = inputMode === 'keyboard' && activeTrigger
-      && (activeTrigger.contains(document.activeElement) || productPreview.contains(document.activeElement));
-    if (keyboardFocusWithin) positionPreview(activeTrigger);
-    else closePreview();
+    if (inputMode === 'keyboard' && activeTrigger?.contains(document.activeElement)) positionPreview(activeTrigger);
+    else if (activeTrigger) closePreview();
   }, { passive: true });
   window.addEventListener('resize', () => closePreview(), { passive: true });
   finePointer.addEventListener('change', () => closePreview());
