@@ -137,9 +137,9 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.85rem); }
 .range-row ul { list-style: none; padding: 0; }
 .range-row li { border-top: 1px solid var(--line); }
 .range-row li:last-child { border-bottom: 1px solid var(--line); }
-.home-page a[data-product-preview] { display: block; width: 100%; min-height: 4.5rem; padding-block: 1.5rem; color: var(--red); font: 600 clamp(1.5rem, 2.5vw, 2.5rem)/1.25 var(--display); letter-spacing: -.025em; text-decoration: none; transition: background 360ms var(--ease); }
+.home-page a[data-product-preview] { display: block; width: 100%; min-height: 4.5rem; padding-block: 1.5rem; color: var(--blue); font: 600 clamp(1.5rem, 2.5vw, 2.5rem)/1.25 var(--display); letter-spacing: -.025em; text-decoration: none; transition: color 360ms var(--ease), background 360ms var(--ease); }
 .home-page a[data-product-preview] > span { display: block; transition: transform 400ms var(--ease); }
-.home-page a[data-product-preview]:hover, .home-page a[data-product-preview]:focus-visible, .home-page a[data-product-preview][aria-describedby] { background: var(--grey); }
+.home-page a[data-product-preview]:hover, .home-page a[data-product-preview]:focus-visible, .home-page a[data-product-preview][aria-describedby] { color: var(--red); background: var(--grey); }
 .home-page a[data-product-preview]:hover > span, .home-page a[data-product-preview]:focus-visible > span { transform: translateX(.6rem); }
 .home-page a[data-product-preview]:focus-visible { outline-offset: -3px; }
 .product-preview { position: fixed; z-index: 8; pointer-events: none; width: clamp(16rem, 23vw, 21rem); aspect-ratio: 1; max-width: calc(100vw - 2rem); overflow: hidden; background: var(--grey); opacity: 0; transform: translateY(.6rem) scale(.94); transition: opacity 260ms var(--ease), transform 500ms var(--ease); will-change: left, top, transform; }

@@ -1,0 +1,10 @@
+/* Let Lenis own wheel interpolation; avoid applying browser smoothing a second time. */
+html.lenis { scroll-behavior: auto !important; }
+
+@media (max-width: 51.99rem) {
+  [data-menu-ready] .site-nav[data-open] {
+    max-height: calc(100svh - var(--header-height, 5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

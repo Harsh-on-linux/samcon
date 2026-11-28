@@ -224,7 +224,7 @@ document.addEventListener('click', event => {
 });
 requestFooterHashNavigation();
 
-const typewriterSections = [...document.querySelectorAll('.home-page main [data-typewriter], .site-footer[data-typewriter]')]
+const typewriterSections = [...document.querySelectorAll('main h1[data-typewriter], .site-footer[data-typewriter]')]
   .filter(section => section.dataset.typewriter !== 'off' && !section.parentElement.closest('[data-typewriter]'));
 
 if (textMotionPreference.matches || !('IntersectionObserver' in window)) {
