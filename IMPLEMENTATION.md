@@ -195,3 +195,13 @@ Headings name the content directly across the homepage and inner pages. Small la
 ### Smooth scrolling
 
 Lenis 1.3.29 is bundled locally from npm with its MIT license. Wheel input uses .075 easing for gradual acceleration and settling. Same-page links use a 1.15-second ease-in/out and preserve sticky-header spacing and footer reveal geometry. Phone touch retains native momentum. Reduced-motion preference uses native scrolling. Open menus and image dialogs pause background scrolling; nested scrollers and form fields retain their own controls.
+
+### Source-based content revamp, 29 November 2026
+
+The official Samcon site now informs the company overview, manufacturing stages, electronic controls, nine product configurations, project references, technical resources and direct contacts. Manufacturer workshop and controller photographs replace generated material studies in the homepage and manufacturing pages. The homepage adds an industry-to-product directory and enquiry preparation guidance. Projects are available in the main navigation; dated historical records and undated DG installation references retain their source context. Contact and footer now provide the published Asangaon address and actionable phone/email links.
+
+Source records and asset provenance: references/company-content.md and references/product-content-refresh.md. Legacy certification dates and undated approval claims were not promoted as current qualifications. Existing intro animation, image-only full-width product previews, blue-to-red transitions, H1/footer typing and Lenis motion are preserved.
+
+### Footer coverage and per-link typing
+
+The footer uses a full dynamic-viewport minimum height, including on tall desktop screens, so its red surface reaches the top at the end of the page. Taller phone content uses normal flow. Footer text is animated as individual paragraphs and links: each starts only once its own top edge is uncovered by the main content. Navigation, email, phone and enquiry links therefore type while visible instead of completing behind the scrolling cover. Keyboard focus completes the focused block immediately; reduced motion keeps all text visible. Verified full-height desktop, partial reveal timing and narrow-phone coverage.

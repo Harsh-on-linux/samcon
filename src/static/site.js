@@ -172,7 +172,7 @@ const footerRevealTrigger = document.querySelector('[data-footer-trigger]');
 const siteContent = document.querySelector('[data-site-content]');
 
 function updateFooterReveal() {
-  const fitsViewport = siteFooter && siteFooter.offsetHeight <= innerHeight;
+  const fitsViewport = siteFooter && siteFooter.offsetHeight <= innerHeight + 1;
   document.body.classList.toggle('has-footer-reveal', Boolean(siteContent && footerRevealTrigger && fitsViewport && !textMotionPreference.matches));
 }
 
@@ -224,8 +224,9 @@ document.addEventListener('click', event => {
 });
 requestFooterHashNavigation();
 
-const typewriterSections = [...document.querySelectorAll('main h1[data-typewriter], .site-footer[data-typewriter]')]
-  .filter(section => section.dataset.typewriter !== 'off' && !section.parentElement.closest('[data-typewriter]'));
+const typewriterSections = [...document.querySelectorAll('main h1[data-typewriter], .site-footer p, .site-footer a, .site-footer .footer-bottom > span')]
+  .filter(section => section.dataset.typewriter !== 'off' && !section.closest('[data-typewriter="off"]'));
+const footerTypingSections = new Set(typewriterSections.filter(section => siteFooter?.contains(section)));
 
 if (textMotionPreference.matches || !('IntersectionObserver' in window)) {
   typewriterSections.forEach(section => {
@@ -352,25 +353,27 @@ if (textMotionPreference.matches || !('IntersectionObserver' in window)) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      playSection(entry.target === footerRevealTrigger ? siteFooter : entry.target);
+      playSection(entry.target);
       observer.unobserve(entry.target);
     }
   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 
-  // A fast scroll can skip the one-pixel sentinel, so also check the uncovered footer.
+  // Sticky footer text is behind the main cover until its own top edge is uncovered.
+  // Check each link separately so typing does not finish before that text can be seen.
   function revealUncoveredFooter() {
-    if (!siteFooter || !siteContent || siteFooter.dataset.typewriterState !== 'pending' || page.classList.contains('brand-intro')) return;
-    const footer = siteFooter.getBoundingClientRect();
-    const coverBottom = siteContent.getBoundingClientRect().bottom;
-    if (coverBottom < innerHeight && footer.bottom > 0 && footer.top < innerHeight) {
-      playSection(siteFooter);
-      observer.unobserve(footerRevealTrigger || siteFooter);
+    if (!siteFooter || !siteContent || page.classList.contains('brand-intro')) return;
+    const visibleTop = Math.max(0, siteContent.getBoundingClientRect().bottom);
+    for (const section of footerTypingSections) {
+      if (section.dataset.typewriterState !== 'pending') continue;
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top >= visibleTop - 8 && bounds.top < innerHeight - 8 && bounds.bottom > 0) playSection(section);
     }
   }
   window.addEventListener('scroll', revealUncoveredFooter, { passive: true });
   window.addEventListener('resize', revealUncoveredFooter, { passive: true });
   window.addEventListener('pageshow', () => setTimeout(revealUncoveredFooter, 0));
   window.addEventListener('hashchange', () => setTimeout(revealUncoveredFooter, 0));
+  document.fonts?.ready.then(() => requestAnimationFrame(revealUncoveredFooter));
 
   // Preserve the original logo handoff before starting scroll-triggered text.
   let introObserver;
@@ -381,7 +384,7 @@ if (textMotionPreference.matches || !('IntersectionObserver' in window)) {
     requestAnimationFrame(() => {
       if (textMotionPreference.matches) return;
       for (const section of typewriterSections) {
-        if (section.dataset.typewriterState === 'pending') observer.observe(section === siteFooter && footerRevealTrigger ? footerRevealTrigger : section);
+        if (section.dataset.typewriterState === 'pending' && !footerTypingSections.has(section)) observer.observe(section);
       }
       revealUncoveredFooter();
     });
