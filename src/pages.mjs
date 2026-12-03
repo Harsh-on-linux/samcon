@@ -4,6 +4,10 @@ import { contactDetails, factoryPhotos, projectDetails } from './company-details
 
 const logoArtwork = readFileSync(new URL('./static/assets/samcon.svg', import.meta.url), 'utf8');
 const projectReferences = [['Fiat India Auto', 'Automotive manufacturing'], ['BHEL, Panipat', 'Industrial engineering'], ['BPCL, Kochi', 'Process industry']];
+const clientReferences = [
+  ['Fiat India Auto', 'fiat.png'], ['BHEL', 'bhel.png'], ['Bharat Petroleum', 'bpcl.png'],
+  ['Jindal Steel', 'jindal-steel.svg'], ['Essar Steel', 'essar.png'],
+];
 
 const nav = [
   ['Products', '/products/'], ['Manufacturing', '/capabilities/'],
@@ -29,6 +33,33 @@ function wordmark() {
   </a>`;
 }
 
+function navigationDropdown(label, active) {
+  const isProducts = label === 'Products';
+  const id = isProducts ? 'nav-products' : 'nav-company';
+  const entries = isProducts ? [
+    ['Power distribution', '/products/?group=power-distribution', 'PCC, MCC, distribution and APFCR panels'],
+    ['Motor control', '/products/?group=motor-control', 'Drawout feeders and intelligent MCCs'],
+    ['Application-specific', '/products/?group=application-specific', 'Solar, HVAC and generator controls'],
+    ['All electrical panels', '/products/', 'Explore the complete panel range'],
+  ] : [
+    ['About Samcon', '/about/', 'Electrical panel engineering since 1998'],
+    ['Our capabilities', '/capabilities/', 'Design, fabrication, assembly and testing'],
+    ['Project references', '/projects/', 'Applications across industries'],
+    ['Social responsibility', '/about/csr/', 'Our commitment beyond manufacturing'],
+  ];
+  return `<div class="nav-item" data-nav-item>
+    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="${id}"${active} data-nav-trigger>${label}<span class="nav-chevron" aria-hidden="true"></span></button>
+    <div class="nav-dropdown" id="${id}" data-nav-dropdown hidden>
+      <div class="nav-feature ${isProducts ? '' : 'nav-feature--company'}">
+        <span class="nav-feature-label">${isProducts ? 'Our panel range' : 'Samcon Industrial Controls'}</span>
+        <img src="${isProducts ? '/assets/products/pcc-mcc-720.webp' : '/assets/company/panel-assembly.webp'}" width="720" height="540" alt="${isProducts ? 'Illustrative electrical switchboard assembly' : 'Panel assembly at Samcon'}" decoding="async">
+        <div><h2>${isProducts ? 'Find your panel.' : 'Built on experience.'}</h2><p>${isProducts ? 'Engineered around your application, from distribution to control.' : 'Panel design, fabrication and assembly, together in Asangaon.'}</p><a href="${isProducts ? '/products/' : '/about/'}">${isProducts ? 'Explore all panels' : 'Meet Samcon'}</a></div>
+      </div>
+      <div class="nav-dropdown-links"><span class="nav-section-label">${label}</span>${entries.map(([name, href, summary]) => `<a href="${href}"><span>${name}</span><small>${summary}</small></a>`).join('')}<a class="nav-contact" href="/contact/">Talk to our team</a></div>
+    </div>
+  </div>`;
+}
+
 function layout({ path, title, description, content, isHome = false }) {
   const inCompany = path.startsWith('/about/');
   const panel = products.find(item => productPath(item) === path);
@@ -36,7 +67,8 @@ function layout({ path, title, description, content, isHome = false }) {
   const links = nav.map(([label, href]) => {
     const current = path === href ? ' aria-current="page"' : '';
     const active = (href === '/' ? isHome : href === '/about/' ? inCompany : path.startsWith(href)) ? ' data-active' : '';
-    return `<a href="${href}"${current}${active}>${label}</a>`;
+    return ['Products', 'Company'].includes(label) ? navigationDropdown(label, active)
+      : `<a href="${href}"${current}${active}>${label}</a>`;
   }).join('');
 
   return `<!doctype html>
@@ -48,12 +80,18 @@ function layout({ path, title, description, content, isHome = false }) {
   <meta name="theme-color" content="#ffffff">
   <title>${escape(isHome ? title : `${title} | Samcon`)}</title>
   <link rel="icon" href="/assets/samcon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/lora-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/assets/vendor/lenis.css">
   <link rel="stylesheet" href="/smooth-scroll.css">
   <link rel="stylesheet" href="/intro.css">
+  <link rel="stylesheet" href="/refinements.css">
+  ${!isHome ? '<link rel="stylesheet" href="/interior-refinements.css">' : ''}
+  <link rel="stylesheet" href="/navigation.css">
+  ${isHome ? '<link rel="stylesheet" href="/hero-atmosphere.css">' : ''}
+  ${isHome ? '<link rel="stylesheet" href="/product-glass.css">' : ''}
+  <link rel="stylesheet" href="/cta.css">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let playIntro = performance.getEntriesByType('navigation')[0]?.type === 'reload';
@@ -66,23 +104,26 @@ function layout({ path, title, description, content, isHome = false }) {
   </script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/site.js" defer></script>
+  <script src="/header-state.js" defer></script>
   <script src="/smooth-scroll.js" defer></script>
+  ${isHome ? '<script src="/client-marquee.js" defer></script>' : ''}
+  ${isHome ? '<script src="/surface-motion.js" defer></script>' : ''}
 </head>
 <body id="top"${isHome ? ' class="home-page"' : ''}>
   <div class="site-intro" data-brand-intro aria-hidden="true">${logoArtwork}</div>
   <div class="site-content" data-site-content>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-header${isHome ? ' data-over-hero' : ''}>
+  <header class="site-header" data-header${isHome || panel ? ' data-cta-scroll' : ''}>
     <div class="frame header-inner">
       ${wordmark()}
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden data-menu-toggle>
         <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
       </button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-lenis-prevent>
         ${links}
-        <div class="menu-quote">${button('Discuss a project', enquiryLink)}</div>
+        <div class="menu-quote" data-menu-cta>${button('Discuss a project', enquiryLink)}</div>
       </nav>
-      <a class="header-quote" href="${enquiryLink}">Discuss a project</a>
+      <a class="header-quote" href="${enquiryLink}" aria-label="Discuss a project" data-header-cta><span class="header-quote__full">Discuss a project</span><span class="header-quote__short" aria-hidden="true">Enquire ↗</span></a>
     </div>
   </header>
   <main id="main">${inCompany ? `<nav class="frame company-nav" aria-label="Company">${companyNav.map(([label, href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>` : ''}${content}<span class="footer-reveal-trigger" data-footer-trigger aria-hidden="true"></span></main>
@@ -90,13 +131,13 @@ function layout({ path, title, description, content, isHome = false }) {
   <footer class="site-footer" id="footer">
     <div class="frame footer-grid">
       <div class="footer-identity"><p>Samcon Industrial Controls<br>Private Limited</p><p class="footer-caption">Electrical panel engineering<br>Since 1998</p></div>
-      <div class="footer-location"><p class="footer-label">Manufacturing</p><p>${contactDetails.addressLines.map(escape).join('<br>')}</p><a href="/contact/">Contact the factory</a></div>
+      <div class="footer-location"><p class="footer-label">Manufacturing</p><p class="footer-address-full">${contactDetails.addressLines.map(escape).join('<br>')}</p><a class="footer-address-link" href="/contact/">Contact the factory</a><a class="footer-location-short" href="/contact/">Asangaon, Maharashtra</a></div>
       <nav aria-label="Footer navigation" class="footer-nav">
-        ${[['Products','/products/'], ['Manufacturing','/capabilities/'], ['Projects','/projects/'], ['Resources','/resources/'], ['Company','/about/'], ['CSR','/about/csr/']].map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
+        ${[['Products','/products/'], ['Manufacturing','/capabilities/'], ['Projects','/projects/'], ['Resources','/resources/'], ['Company','/about/'], ['CSR','/about/csr/']].map(([label, href]) => `<a href="${href}"${['Manufacturing', 'CSR'].includes(label) ? ' class="footer-nav-secondary"' : ''}>${label}</a>`).join('')}
       </nav>
       <a class="footer-brand" href="/" aria-label="Samcon home">SAMCON</a>
-      <div class="footer-contact"><a class="footer-email" href="mailto:${company.email}">${company.email}</a><a class="footer-phone" href="${contactDetails.contacts[0].href}">${contactDetails.contacts[0].phone}</a>${path !== '/contact/' ? `<a class="footer-enquiry" href="${enquiryLink}">Discuss your project</a>` : '<a class="footer-enquiry" href="#enquiry">Prepare your enquiry</a>'}</div>
-      <div class="footer-bottom"><span>${company.name}</span><a href="#top">Back to top</a></div>
+      <div class="footer-contact"><a class="button footer-cta" data-typewriter="off" href="${path !== '/contact/' ? enquiryLink : '#enquiry'}">${path !== '/contact/' ? 'Discuss your project' : 'Prepare your enquiry'}</a><div class="footer-contact-links"><a class="footer-email" href="mailto:${company.email}">${company.email}</a><a class="footer-phone" href="${contactDetails.contacts[0].href}">${contactDetails.contacts[0].phone}</a></div></div>
+      <div class="footer-bottom"><span class="footer-company-name">${company.name}</span><a href="#top">Back to top</a></div>
     </div>
   </footer>
 </body>
@@ -168,26 +209,37 @@ function industriesSection() {
 }
 
 function homePage() {
-  return `<section class="landing" aria-labelledby="home-title">
-    <figure class="landing-atmosphere"><img src="/assets/home-atmosphere.webp" srcset="/assets/home-atmosphere-960.webp 960w, /assets/home-atmosphere.webp 1774w" sizes="100vw" width="1774" height="887" alt="Conceptual electrical manufacturing hall with steel framing, machinery and switchgear assemblies" fetchpriority="high" decoding="async"></figure>
-    <div class="frame landing-content">
-      <h1 data-typewriter id="home-title">Industrial<br>control panels.</h1>
-      <div class="landing-summary"><p>We design and manufacture electrical panels for power distribution, motor control and industrial applications in Asangaon, India.</p><div class="hero-actions">${button('Explore panels', '/products/')}<a class="text-link" href="/contact/#enquiry">Discuss a project</a></div></div>
+  const clientGroup = () => clientReferences.map(([name, file]) => `<li class="client-mark${file === 'essar.png' ? ' client-mark--essar' : ''}"><div><img src="/assets/clients/${file}" alt="" width="140" height="65" decoding="async"></div><span>${name}</span></li>`).join('');
+  return `<section class="landing component-hero" aria-labelledby="home-title" data-motion-surface>
+    <div class="hero-atmosphere" aria-hidden="true"><div class="hero-atmosphere__colour"></div><div class="hero-glass-panels"></div><div class="hero-atmosphere__veil"></div></div>
+    <div class="frame component-hero__stage">
+      <div class="component-hero__backdrop" aria-hidden="true"><span>POWER</span><span>CONTROL</span></div>
+      <div class="component-hero__copy"><div class="component-hero__heading"><h1 id="home-title">Engineered.<br>For every<br><span>connection.</span></h1></div>
+      <div class="component-hero__intro"><p>Electrical control panels, built around your application. From the first drawing to the finished system.</p><div class="component-hero__actions"><a class="button button--metal" href="${quote}" data-primary-enquiry>Discuss your project<span aria-hidden="true">↗</span></a><a class="component-hero__explore" href="/products/">Explore panels<span aria-hidden="true">↗</span></a></div></div></div>
+      <figure class="component-hero__object"><img src="/assets/hero/control-component.webp" width="1192" height="1320" alt="Illustrative withdrawable circuit breaker with copper contacts and a brushed steel cradle" fetchpriority="high" decoding="async"></figure>
+      <p class="component-hero__location">Asangaon, Maharashtra / India</p>
     </div>
-    <div class="frame landing-bottom"><p>Asangaon, Maharashtra · Since 1998</p><a href="#panel-range">Find your panel</a></div>
-    <p class="hero-image-note">Conceptual industrial scene</p>
   </section>
-  <section class="frame company-overview section-spacing"><h2>Panel design,<br>fabrication and assembly</h2><div><p class="lead">Samcon manufactures electrical control panels for HVAC, engineering, power distribution and process industries. Our facilities bring CNC sheet metal work, panel assembly and electronic controls together.</p><a class="text-link" href="/about/">About Samcon Industrial Controls</a></div></section>
+  <section class="client-marquee" data-client-marquee aria-label="Selected client project references">
+    <div class="frame marquee-heading"><p class="eyebrow">Selected project references</p><button type="button" data-marquee-toggle aria-pressed="false" hidden>Pause motion</button></div>
+    <div class="marquee-window"><div class="marquee-track" data-marquee-track><ul class="marquee-group" data-marquee-group>${clientGroup()}</ul><ul class="marquee-group" data-marquee-group aria-hidden="true">${clientGroup()}</ul></div></div>
+    <div class="frame marquee-caption"><p>From Samcon’s published project history.</p><a href="/projects/">View project references</a></div>
+  </section>
+  <section class="frame company-overview section-spacing"><div><p class="eyebrow">One connected manufacturing process</p><h2>From the first drawing<br>to the finished panel.</h2></div><div><p class="lead">Good panel engineering brings every detail together. Electrical design, the enclosure, busbars, controls and wiring all need to work as one.</p><p class="overview-copy">Samcon brings CNC sheet metal fabrication, electrical assembly and electronic controls together at its Asangaon facilities, serving HVAC, engineering, power distribution and process industries.</p><a class="text-link" href="/about/">Get to know Samcon</a></div><div class="overview-principles"><span>Design around the application</span><span>Coordinate fabrication and assembly</span><span>Inspect before dispatch</span></div></section>
   <section class="panel-range section-spacing" id="panel-range" aria-labelledby="range-heading">
-    <div class="frame section-heading section-heading--split"><div><h2 id="range-heading">Electrical panels<br>by application</h2></div><p class="lead">Choose from nine panel types for power distribution, motor control, solar, HVAC and generator systems.</p></div>
-    <div class="range-directory">${groups.map(group => `<section class="range-row"><div class="frame range-category"><h3><a href="/products/?group=${group.id}">${group.name}</a></h3><p>${group.summary}</p></div><ul>${products.filter(product => product.group === group.id).map(product => `<li><a href="${productPath(product)}" data-product-preview data-preview-image="/assets/products/${product.slug}-720.webp" data-preview-name="${escape(product.name)}" ><span class="frame">${escape(product.name)}</span></a></li>`).join('')}</ul></section>`).join('')}</div>
+    <div class="range-stage" data-motion-surface><div class="range-glass-field" aria-hidden="true"></div><div class="frame range-stage__copy"><p class="eyebrow">The Samcon panel range</p><h2 id="range-heading">The right panel.<br>For your application.</h2><p>Nine panel families. Engineered for your application.</p></div></div>
+    <div class="frame range-directory-shell">
+      <div class="range-directory-intro"><p>Explore by application</p><a href="/products/">View all panels <span aria-hidden="true">↗</span></a></div>
+      <div class="range-directory">${groups.map((group, index) => `<section class="range-row"><div class="range-category"><span class="range-category-index">0${index + 1} /</span><h3><a href="/products/?group=${group.id}">${group.name}<span aria-hidden="true">↗</span></a></h3><p>${group.summary}</p></div><ul>${products.filter(product => product.group === group.id).map(product => `<li><a href="${productPath(product)}" data-product-preview data-preview-image="/assets/products/${product.slug}-720.webp" data-preview-name="${escape(product.name)}"><span class="frame">${escape(product.name)}</span></a></li>`).join('')}</ul></section>`).join('')}</div>
+      <div class="range-directory-footer"><p>Every configuration starts with your application.<br>Share your ratings, layout and installation requirements.</p>${button('Discuss your panel', quote)}</div>
+    </div>
     <aside class="product-preview" id="product-preview" data-product-preview-card role="region" aria-label="Product preview" hidden>
       <div class="preview-media"><img data-preview-image width="720" height="540" alt="" decoding="async"><img data-preview-image width="720" height="540" alt="" decoding="async"></div>
     </aside>
   </section>
-  <section class="manufacturing-band section-spacing" aria-labelledby="manufacturing-title"><div class="frame manufacturing-inner"><div class="manufacturing-intro"><h2 id="manufacturing-title">From CNC fabrication<br>to electrical testing</h2><p class="manufacturing-lead">Enclosures, busbars and electrical assemblies are made around the panel configuration and checked before dispatch.</p><a class="text-link" href="/capabilities/">Explore manufacturing and testing</a></div><div class="process-list"><section class="process-step"><h3>Enclosure fabrication</h3><p>CNC punching, bending and shearing support the enclosure layout, feeder compartments and installation access.</p>${factoryImage(0)}</section><section class="process-step"><h3>Panel and busbar assembly</h3><p>Busbar cutting, punching and bending are coordinated with wiring, crimping and harness assembly.</p>${factoryImage(1)}</section><section class="process-step"><h3>Inspection before dispatch</h3><p>Material inspection, process checks and panel testing form part of Samcon’s quality assurance workflow.</p><a class="text-link" href="/capabilities/#quality">Quality checks and test equipment</a></section></div></div></section>
+  <section class="manufacturing-band section-spacing" aria-labelledby="manufacturing-title"><div class="frame manufacturing-inner"><div class="manufacturing-intro"><p class="eyebrow">Inside the process</p><h2 id="manufacturing-title">Built with care.<br>Down to the last connection.</h2><p class="manufacturing-lead">From formed steel to the final wiring, each stage is coordinated around the panel configuration.</p><a class="text-link" href="/capabilities/">Explore manufacturing and testing</a></div><div class="process-list"><section class="process-step">${factoryImage(0)}<h3>Enclosure fabrication</h3><p>CNC punching, bending and shearing shape the enclosure around its installation.</p></section><section class="process-step">${factoryImage(1)}<h3>Electrical assembly</h3><p>Busbars, components and wiring come together around the electrical design.</p></section><section class="process-step process-step--quality"><div><h3>Checked before dispatch.</h3><p>Material inspections, process checks and final panel testing.</p></div><a class="text-link" href="/capabilities/#quality">Our quality process</a></section></div></div></section>
   ${industriesSection()}
-  <section class="frame home-projects section-spacing" aria-labelledby="applications-title"><div class="section-heading section-heading--split"><div><h2 id="applications-title">Client project<br>references</h2></div><p class="lead">Panel projects in automotive manufacturing, engineering and process industries.</p></div><div class="client-grid">${projectReferences.map(([name, sector], index) => `<article class="client-reference"><div class="client-logo"><img src="/assets/clients/${['fiat', 'bhel', 'bpcl'][index]}.png" alt="${['Fiat', 'BHEL', 'Bharat Petroleum'][index]}" loading="lazy" decoding="async"></div><div><h3>${name}</h3><p>${sector}</p></div></article>`).join('')}</div><div class="client-section-bottom"><p>From Samcon’s published project references.</p><a class="text-link" href="/projects/">Explore project references</a></div></section>${enquiryBrief()}`;
+  <section class="frame home-projects section-spacing" aria-labelledby="applications-title"><div class="project-showcase">${factoryImage(3)}<span>From Samcon’s published panel gallery</span></div><div class="project-story"><p class="eyebrow">Experience across industries</p><h2 id="applications-title">Every project has<br>its own demands.</h2><p class="lead">Samcon’s published project history includes automotive manufacturing, industrial engineering and process applications.</p><dl class="project-name-list">${projectReferences.map(([name, sector]) => `<div><dt>${name}</dt><dd>${sector}</dd></div>`).join('')}</dl><a class="text-link" href="/projects/">Explore the project archive</a></div></section>${enquiryBrief()}`;
 }
 
 function catalogPage() {
@@ -232,7 +284,7 @@ function productPage(product) {
     </nav></div>
     <div class="product-copy">
         <h1 data-typewriter>${escape(product.title)}</h1>
-        <div class="product-summary"><p class="lead">${escape(product.summary)}</p>${button('Discuss this panel', productQuote(product))}</div>
+        <div class="product-summary"><p class="lead">${escape(product.summary)}</p><a class="button button--primary" href="${productQuote(product)}" data-primary-enquiry>Discuss this panel</a></div>
     </div>
     <div class="product-intro">
       <figure class="product-figure" data-source-image="${company.website}images/${manufacturerImages[product.slug]}">

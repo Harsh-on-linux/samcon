@@ -1,0 +1,119 @@
+/* Moving colour sits behind a fixed, finely finished glass surface. */
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #dbe4eb;
+}
+
+.hero-atmosphere__colour {
+  position: absolute;
+  inset: -25% -18%;
+  z-index: 0;
+  background: linear-gradient(168deg,
+    #2594cb 0%, #3fa6d2 24%, #7b7fa8 36%,
+    #bd4c69 47%, #e87b80 61%, #f4c7b4 74%,
+    #99c6d9 85%, #288cc6 100%);
+  transform: translate3d(-4%, -7%, 0) scale(1.04);
+  animation: hero-colour-flow 10s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+/* This wide reflection moves across the colour ribbon instead of repainting its gradient. */
+.hero-atmosphere__colour::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(165deg,
+    #ffe8d500 26%, #ffdfd21a 38%, #fff0d7a6 49%,
+    #ffe6d85c 58%, #d4edff14 68%, #d4edff00 80%);
+  transform: translate3d(-10%, -4%, 0);
+  opacity: .55;
+  animation: hero-pearl-reflection 9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+/* Stationary panes: a fine lit rim, clear face and a restrained lower refraction. */
+.hero-glass-panels {
+  --hero-pane-height: clamp(4.5rem, 6vw, 6rem);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mask-image: linear-gradient(90deg, #0000 0%, #0000 36%, #0002 48%, #0009 65%, #000 82%);
+  background: repeating-linear-gradient(180deg,
+    #ffffff3d 0,
+    #ffffff0a 1px,
+    #ffffff00 calc(var(--hero-pane-height) * .12),
+    #12314b03 calc(var(--hero-pane-height) * .48),
+    #12314b0d calc(var(--hero-pane-height) * .84),
+    #12314b17 calc(var(--hero-pane-height) - 2px),
+    #ffffff1f calc(var(--hero-pane-height) - 1px),
+    #ffffff3d var(--hero-pane-height));
+  opacity: .7;
+}
+
+.hero-glass-panels::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,
+    #ffffff00 35%, #f5fbff0a 51%, #ffffff40 64%,
+    #e5f4ff14 75%, #ffffff00 91%);
+  mask-image: repeating-linear-gradient(180deg,
+    #0000 0,
+    #0006 calc(var(--hero-pane-height) * .08),
+    #0000 calc(var(--hero-pane-height) * .24),
+    #0000 calc(var(--hero-pane-height) * .88),
+    #0008 calc(var(--hero-pane-height) * .98),
+    #0000 var(--hero-pane-height));
+  opacity: .5;
+}
+
+/* Pearl is strongest under the copy and falls away smoothly around the component. */
+.hero-atmosphere__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, #f3f2f6f0 0%, #f4f1f54d 13%, #f4f1f500 26%, #eef5f600 78%, #eef5f64d 100%),
+    linear-gradient(90deg, #f7f2f0f5 0%, #f7f2f0ef 32%, #f7f2f0dc 42%, #f7f2f09e 51%, #f7f2f01f 64%, #f7f2f000 76%);
+}
+
+.component-hero__backdrop { color: #ffffff5c; }
+
+.component-hero[data-motion-active] .hero-atmosphere__colour,
+.component-hero[data-motion-active] .hero-atmosphere__colour::after { animation-play-state: running; }
+
+@keyframes hero-colour-flow {
+  0%, 100% { transform: translate3d(-4%, -7%, 0) scale(1.04); }
+  50% { transform: translate3d(5%, 7%, 0) scale(1.08); }
+}
+@keyframes hero-pearl-reflection {
+  0%, 100% { transform: translate3d(-10%, -4%, 0); opacity: .4; }
+  50% { transform: translate3d(11%, 6%, 0); opacity: .75; }
+}
+
+@media (max-width: 47.99rem) {
+  .hero-atmosphere__colour {
+    inset: -20% -30%;
+    background: linear-gradient(164deg,
+      #4ea9d2 0%, #2a90c1 40%, #b64a67 56%,
+      #e78786 68%, #f1d5c3 79%, #3f9bc8 95%);
+  }
+  .hero-glass-panels {
+    --hero-pane-height: clamp(3.5rem, 11vw, 4.5rem);
+    mask-image: linear-gradient(180deg, #0000 0%, #0000 42%, #0006 54%, #000 67%);
+  }
+  .hero-atmosphere__veil {
+    background: linear-gradient(180deg,
+      #f7f2f3fc 0%, #f7f2f3f2 43%, #f7f2f3c7 53%,
+      #f7f2f340 64%, #f7f2f30d 79%, #eef5f666 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .component-hero .hero-atmosphere__colour,
+  .component-hero .hero-atmosphere__colour::after { animation: none; transform: none; }
+}

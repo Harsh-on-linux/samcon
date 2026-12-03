@@ -1,0 +1,191 @@
+/* Interior pages: editorial introductions, clear engineering data and quiet blue surfaces. */
+body:not(.home-page) main {
+  --interior-surface: #f4f6f9;
+  --interior-line: #dfe5ec;
+}
+body:not(.home-page) main .button { border-radius: 3rem; font-size: .9375rem; min-height: 3.25rem; }
+body:not(.home-page) main .text-link { font-size: .9375rem; text-underline-offset: .4em; }
+
+body:not(.home-page) main .page-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
+  align-items: end;
+  gap: 2rem 5rem;
+  padding-block: clamp(4rem, 7vw, 7rem) clamp(3.5rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--interior-line);
+}
+body:not(.home-page) main .page-intro::before { content: ''; position: absolute; top: 2rem; left: 0; width: 2.5rem; height: 2px; background: var(--red); }
+body:not(.home-page) main .page-intro h1 { max-width: 20ch; color: #202a38; font-size: clamp(3.5rem, 6.6vw, 7rem); line-height: 1.03; letter-spacing: -.035em; }
+body:not(.home-page) main .page-intro > .lead { max-width: 37ch; margin: 0; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.75; }
+body:not(.home-page) main .page-intro > .breadcrumb { grid-column: 1 / -1; margin-bottom: 0; }
+body:not(.home-page) main .breadcrumb { font-size: .8125rem; }
+
+/* Catalog: a compact application selector above spacious product photography. */
+body:not(.home-page) main .filters { gap: .6rem; padding-block: 1.5rem; border-top: 0; border-bottom-color: var(--interior-line); }
+body:not(.home-page) main .filters strong { margin-bottom: .25rem; font-size: .8125rem; }
+body:not(.home-page) main .filters button { padding: .65rem 1.1rem; border: 1px solid #dce3ed; border-radius: 2rem; background: #fff; font-size: .875rem; line-height: 1.4; transition: background 180ms, border-color 180ms, color 180ms; }
+body:not(.home-page) main .filters button[aria-pressed='true'] { color: #fff; background: var(--blue); border-color: var(--blue); text-decoration: none; }
+body:not(.home-page) main .filters button[aria-pressed='true'] span { color: #dce9ff; }
+body:not(.home-page) main .filters button:hover { border-color: var(--blue); }
+body:not(.home-page) main .catalog-group { padding-top: clamp(3rem, 5vw, 5rem); }
+body:not(.home-page) main .catalog-group .section-heading { margin-bottom: 2rem; }
+body:not(.home-page) main .catalog-group .section-heading h2 { color: #202a38; font-size: clamp(2.5rem, 3.8vw, 4rem); }
+body:not(.home-page) main .catalog-group .section-heading p { font-size: .9375rem; line-height: 1.7; }
+body:not(.home-page) main .product-grid { gap: 3rem 2rem; }
+body:not(.home-page) main .card-equipment { border: 1px solid #e4eaf2; border-radius: .5rem; background: linear-gradient(145deg, #f9fbff, #e8eff8); }
+body:not(.home-page) main .card-equipment img { padding: 1rem; }
+body:not(.home-page) main .product-card-content { padding: 1.4rem .15rem 0; }
+body:not(.home-page) main .product-card-content h3 { font-size: clamp(1.8rem, 2.4vw, 2.65rem); }
+body:not(.home-page) main .product-card-content p { max-width: 52ch; font-size: .9375rem; line-height: 1.75; }
+body:not(.home-page) main .media-note { font-size: .8125rem; padding-top: 1rem; border-top: 1px solid var(--interior-line); }
+
+/* Product detail: one generous product stage followed by controlled specification sheets. */
+body:not(.home-page) main .product-top { padding-top: 2rem; }
+body:not(.home-page) main .panel-tools { padding-bottom: 1.25rem; border-bottom: 1px solid var(--interior-line); }
+body:not(.home-page) main .panel-browser summary { min-height: 2.75rem; padding: .6rem .9rem; border: 1px solid #dce3ed; border-radius: 2rem; font-size: .8125rem; }
+body:not(.home-page) main .panel-directory { border-radius: .5rem; border-color: #dce3ed; box-shadow: 0 1.25rem 3rem #17345d14; }
+body:not(.home-page) main .product-copy { padding-block: clamp(2.75rem, 5vw, 5rem) 3rem; }
+body:not(.home-page) main .product-copy h1 { color: #202a38; font-size: clamp(3rem, 6.2vw, 6.75rem); }
+body:not(.home-page) main .product-summary .lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.75; }
+body:not(.home-page) main .product-summary .button { flex-shrink: 0; }
+body:not(.home-page) main .product-intro { gap: clamp(2rem, 4vw, 5rem); }
+body:not(.home-page) main .product-figure > div { overflow: hidden; border: 1px solid #e2e8f0; border-radius: .5rem; background: linear-gradient(145deg, #f8faff, #eaf0f8); }
+body:not(.home-page) main .product-figure img { padding: 1rem; }
+body:not(.home-page) main .product-figure figcaption { font-size: .8125rem; }
+body:not(.home-page) main .image-open { border: 1px solid #dce3ed; border-radius: 2rem; box-shadow: 0 .2rem .75rem #1b315d0a; }
+body:not(.home-page) main .product-at-a-glance { padding-block: 1rem; }
+body:not(.home-page) main .product-at-a-glance h2 { font: 500 .875rem/1.5 var(--body); color: var(--blue); }
+body:not(.home-page) main .product-at-a-glance dt { font-size: .8125rem; }
+body:not(.home-page) main .product-at-a-glance dd { font-size: .9375rem; line-height: 1.65; }
+body:not(.home-page) main .product-at-a-glance dl > div { border-top-color: var(--interior-line); }
+body:not(.home-page) main .detail-contents { align-items: center; gap: .75rem 2rem; border-color: var(--interior-line); font-size: .875rem; }
+body:not(.home-page) main .detail-contents a { min-height: 2.75rem; align-content: center; }
+body:not(.home-page) main .spec-panel { border-radius: .5rem; background: #f0f4f9; border-top: 2px solid var(--blue); }
+body:not(.home-page) main .spec-panel--technical { color: #fff; background: #102b51; border-top-color: #3573bb; }
+body:not(.home-page) main .spec-panel h2 { font-size: clamp(2.4rem, 4vw, 4rem); }
+body:not(.home-page) main .spec-list > div { padding-block: 1.1rem; border-color: #9baec530; }
+body:not(.home-page) main .spec-list dt, body:not(.home-page) main .spec-list dd { font-size: .9375rem; line-height: 1.65; }
+body:not(.home-page) main .spec-list dt { opacity: .85; }
+body:not(.home-page) main .spec-copy > p { opacity: .85; font-size: .8125rem; }
+body:not(.home-page) main .engineering-figure { padding: 1rem; }
+body:not(.home-page) main .product-body { padding-top: 2.5rem; border-color: var(--interior-line); }
+body:not(.home-page) main .product-body-content h3 { font: 500 1.0625rem/1.5 var(--body); color: #202a38; }
+body:not(.home-page) main .product-body-content p { line-height: 1.8; font-size: .9375rem; }
+body:not(.home-page) main .product-body-content section + section { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--interior-line); }
+body:not(.home-page) main .document-links { padding: 1.5rem 2rem; background: #f4f6f9; border-radius: .4rem; }
+body:not(.home-page) main .panel-neighbours { border-color: var(--interior-line); }
+body:not(.home-page) main .panel-neighbours a { font-weight: 400; font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
+body:not(.home-page) main .panel-neighbours small { font-size: .8125rem; }
+
+/* Manufacturing and company pages: authentic workshop images and varied editorial sections. */
+body:not(.home-page) main .capability-stage { align-items: center; border-top-color: var(--interior-line); padding-block: clamp(3rem, 6vw, 6rem); }
+body:not(.home-page) main .capability-stage h2 { font-size: clamp(2.6rem, 4vw, 4.15rem); }
+body:not(.home-page) main .capability-stage p, body:not(.home-page) main .about-introduction p { font-size: .9375rem; line-height: 1.8; }
+body:not(.home-page) main .capability-stage .factory-photo { justify-self: end; }
+body:not(.home-page) main .capability-stage:nth-child(even) > div { order: 2; }
+body:not(.home-page) main .capability-stage:nth-child(even) > .factory-photo { order: 1; justify-self: start; }
+body:not(.home-page) main .plain-list li { font-size: .875rem; border-color: var(--interior-line); }
+body:not(.home-page) main .factory-photo { width: min(100%, 30rem); }
+body:not(.home-page) main .factory-photo img { border-radius: .4rem; }
+body:not(.home-page) main .factory-photo figcaption { font-size: .8125rem; line-height: 1.6; }
+body:not(.home-page) main .quality-section { color: #fff; background: #112d52; }
+body:not(.home-page) main .quality-section .lead, body:not(.home-page) main .quality-grid p, body:not(.home-page) main .test-equipment p { color: #dbe5f1; }
+body:not(.home-page) main .quality-grid section, body:not(.home-page) main .test-equipment { border-color: #ffffff30; }
+body:not(.home-page) main .quality-grid h3 { font: 500 1.125rem/1.5 var(--body); }
+body:not(.home-page) main .quality-grid p, body:not(.home-page) main .test-equipment p { font-size: .9375rem; line-height: 1.8; }
+body:not(.home-page) main .quality-section .text-link { color: #fff; }
+body:not(.home-page) main .quality-section :focus-visible { outline-color: #fff; }
+body:not(.home-page) main .about-introduction, body:not(.home-page) main .project-feature { align-items: center; padding-top: 3rem; border-color: var(--interior-line); }
+body:not(.home-page) main .about-introduction h2, body:not(.home-page) main .project-feature h2 { font-size: clamp(2.6rem, 4vw, 4rem); }
+body:not(.home-page) main .company-services { padding: clamp(2rem, 4vw, 4rem); background: #f1f5fa; border-radius: .5rem; }
+body:not(.home-page) main .company-services h3 { font: 500 1.0625rem/1.5 var(--body); }
+body:not(.home-page) main .company-services section { border-color: #d7e1ee; }
+body:not(.home-page) main .company-services section:first-child { border-top: 0; padding-top: 0; }
+body:not(.home-page) main .company-services section:last-child { padding-bottom: 0; }
+body:not(.home-page) main .company-services section p { font-size: .9375rem; line-height: 1.8; }
+body:not(.home-page) main .company-contact { padding-top: 3rem; border-color: var(--interior-line); }
+body:not(.home-page) main .company-contact address { font-size: .9375rem; line-height: 1.8; }
+
+/* Projects use archive rows; resources use a quieter document-library treatment. */
+body:not(.home-page) main .project-archive article { gap: 3rem; padding: 2.5rem 0; border-color: var(--interior-line); }
+body:not(.home-page) main .project-archive h2 { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+body:not(.home-page) main .project-archive article > div:first-child p { display: inline-block; padding: .3rem .7rem; border-radius: 2rem; background: #edf3fa; color: #365274; font-size: .8125rem; }
+body:not(.home-page) main .project-archive article > div:last-child p { font-size: .9375rem; line-height: 1.75; }
+body:not(.home-page) main .project-archive .project-date { font-size: .8125rem; }
+body:not(.home-page) main .library-group { padding-block: 2.5rem 4rem; border-color: var(--interior-line); }
+body:not(.home-page) main .library-group > h2 { color: #202a38; font-size: clamp(2.2rem, 3.4vw, 3.4rem); }
+body:not(.home-page) main .library-file { align-items: center; padding: 1.65rem 0; border-color: var(--interior-line); }
+body:not(.home-page) main .library-file h3 { font: 500 1rem/1.55 var(--body); }
+body:not(.home-page) main .library-file p { max-width: 52ch; font-size: .875rem; line-height: 1.75; }
+body:not(.home-page) main .library-file > span { padding: .4rem .7rem; border: 1px solid #d3deed; border-radius: .3rem; background: #f7faff; font-size: .8125rem; }
+
+/* Enquiries: a clean form surface with a clearly separated sales contact panel. */
+body:not(.home-page) main .contact-layout { align-items: start; border-top: 0; padding-top: 3rem; gap: clamp(2rem, 5vw, 5rem); }
+body:not(.home-page) main .contact-main { min-width: 0; }
+body:not(.home-page) main .form-heading h2 { font-size: clamp(2.4rem, 3.5vw, 3.5rem); }
+body:not(.home-page) main .form-heading > p { font-size: .9375rem; line-height: 1.75; }
+body:not(.home-page) main .form-grid { gap: 1.5rem; margin-block: 2.25rem; }
+body:not(.home-page) main .form-grid > label { color: #354253; font-size: .875rem; font-weight: 500; }
+body:not(.home-page) main .form-grid input, body:not(.home-page) main .form-grid select, body:not(.home-page) main .form-grid textarea, body:not(.home-page) main .draft-result textarea { border: 1px solid #cdd6e2; border-radius: .35rem; background-color: #fbfcfe; min-height: 3.5rem; padding: .9rem 1rem; transition: border-color 180ms, background-color 180ms; }
+body:not(.home-page) main .form-grid :is(input, select, textarea):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-color: var(--blue); background-color: #fff; }
+body:not(.home-page) main .form-grid :user-invalid { border-color: var(--red); }
+body:not(.home-page) main .contact-aside { border-radius: .5rem; background: #edf3fa; border: 1px solid #dde6f1; }
+body:not(.home-page) main .contact-aside h2 { font-size: 2.4rem; }
+body:not(.home-page) main .contact-aside h3 { font: 500 .875rem/1.5 var(--body); color: #202a38; }
+body:not(.home-page) main .contact-aside address { font-size: .875rem; line-height: 1.8; }
+body:not(.home-page) main .sales-contacts { grid-template-columns: 1fr 1fr; gap: 1rem; }
+body:not(.home-page) main .sales-contacts strong { font: 500 .9375rem/1.5 var(--body); }
+body:not(.home-page) main .sales-contacts a, body:not(.home-page) main .sales-emails a { font-size: .875rem; }
+body:not(.home-page) main .draft-result { border-radius: .5rem; background: #edf3fa; border: 1px solid #d8e3f1; }
+body:not(.home-page) main .enquiry-brief { padding: clamp(2rem, 4vw, 4rem); border: 1px solid #dce5f1; border-radius: .5rem; background: #f3f6fb; }
+body:not(.home-page) main .enquiry-brief h2 { font-size: clamp(2.4rem, 4vw, 4rem); }
+body:not(.home-page) main .enquiry-brief .lead { font-size: 1rem; line-height: 1.75; }
+body:not(.home-page) main .brief-details h3 { font: 500 .9375rem/1.5 var(--body); }
+body:not(.home-page) main .brief-details li { font-size: .875rem; border-color: #d9e2ee; }
+
+@media (max-width: 70rem) {
+  body:not(.home-page) main .page-intro { gap: 2rem 3rem; }
+  body:not(.home-page) main .sales-contacts { grid-template-columns: 1fr; }
+  body:not(.home-page) main .contact-layout { grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+}
+@media (max-width: 51.99rem) {
+  body:not(.home-page) main .page-intro { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 4rem 3rem; }
+  body:not(.home-page) main .page-intro::before { top: 1.75rem; }
+  body:not(.home-page) main .page-intro h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+  body:not(.home-page) main .page-intro > .lead { max-width: 52ch; }
+  body:not(.home-page) main .product-summary { align-items: start; flex-direction: column; }
+  body:not(.home-page) main .product-intro { grid-template-columns: 1.3fr 1fr; gap: 2rem; }
+  body:not(.home-page) main .capability-stage, body:not(.home-page) main .about-introduction, body:not(.home-page) main .project-feature, body:not(.home-page) main .company-services, body:not(.home-page) main .company-contact, body:not(.home-page) main .enquiry-brief { grid-template-columns: 1fr; gap: 2.5rem; }
+  body:not(.home-page) main .capability-stage:nth-child(even) > div, body:not(.home-page) main .capability-stage:nth-child(even) > .factory-photo { order: initial; }
+  body:not(.home-page) main .capability-stage .factory-photo { justify-self: start; }
+  body:not(.home-page) main .library-group { grid-template-columns: 1fr 2fr; gap: 2rem; }
+  body:not(.home-page) main .contact-layout { grid-template-columns: 1fr; }
+  body:not(.home-page) main .contact-aside { margin-top: 0; }
+  body:not(.home-page) main .sales-contacts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 37.99rem) {
+  body:not(.home-page) main .page-intro h1 { font-size: clamp(2.8rem, 11.5vw, 4rem); }
+  body:not(.home-page) main .page-intro > .lead { font-size: 1rem; }
+  body:not(.home-page) main .filters { gap: .5rem; }
+  body:not(.home-page) main .filters button { padding-inline: .8rem; font-size: .8125rem; }
+  body:not(.home-page) main .product-grid { gap: 2.5rem; }
+  body:not(.home-page) main .catalog-group .section-heading { gap: 1rem; }
+  body:not(.home-page) main .product-intro, body:not(.home-page) main .product-body, body:not(.home-page) main .library-group { grid-template-columns: 1fr; gap: 1.75rem; }
+  body:not(.home-page) main .product-copy h1 { font-size: clamp(2.6rem, 10.5vw, 4rem); }
+  body:not(.home-page) main .product-at-a-glance { padding-top: 0; }
+  body:not(.home-page) main .spec-list > div { grid-template-columns: 1fr; gap: .4rem; }
+  body:not(.home-page) main .spec-list dt { font-size: .8125rem; }
+  body:not(.home-page) main .spec-list dd { font-size: .9375rem; }
+  body:not(.home-page) main .spec-panel--technical { gap: 1.5rem; }
+  body:not(.home-page) main .engineering-figure { padding: 0; }
+  body:not(.home-page) main .document-links { padding: 1.25rem; }
+  body:not(.home-page) main .panel-neighbours a { font-size: 1.7rem; }
+  body:not(.home-page) main .capability-stage h2, body:not(.home-page) main .about-introduction h2, body:not(.home-page) main .project-feature h2 { font-size: 2.75rem; }
+  body:not(.home-page) main .company-services, body:not(.home-page) main .enquiry-brief { padding: 1.5rem; }
+  body:not(.home-page) main .company-services > h2, body:not(.home-page) main .enquiry-brief h2 { font-size: 2.5rem; }
+  body:not(.home-page) main .project-archive article { grid-template-columns: 1fr; gap: 1.25rem; }
+  body:not(.home-page) main .library-file { gap: 1rem; }
+  body:not(.home-page) main .library-file > span { padding: .3rem .5rem; font-size: .75rem; }
+  body:not(.home-page) main .sales-contacts { grid-template-columns: 1fr; }
+}
