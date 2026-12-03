@@ -1,8 +1,24 @@
 # Homepage industrial hero
 
+## Current status
+
+The factory-background concept below is retained as an archived asset and is no longer used on the landing page. The landing uses a transparent circuit-breaker cutout over live POWER / CONTROL typography, an animated blue/ruby/pearl light field with horizontal glass panels, a short uppercase headline and a metallic red CTA. The component remains small enough to balance the copy; it is explicitly labelled as an illustrative study. Generation prompt and alpha-preserving delivery details are in `references/hero-component.md`. Desktop and tablet keep the copy beside the component; mobile stacks them. Authentic workshop and panel photographs appear in the manufacturing and project sections. The footer uses the separately approved navy-to-cobalt field fading to pale blue.
+
+`refinements.css` controls the shared chrome and distinct homepage sections; `interior-refinements.css` controls catalog, product, company, manufacturing, project, resource and enquiry page treatments. `client-marquee.js` animates the five documented company marks with slow baseline motion, bounded scroll-responsive acceleration, a pause control and reduced-motion handling. Logo provenance and historical relationship qualifiers are in `references/client-logos.md`.
+
+`hero-atmosphere.css` and `product-glass.css` build the decorative light and glass directly in CSS. The landing fills at least one viewport and keeps only the main copy, actions, component and small location label. The glass panes and their polished rims stay fixed; only the colour and light behind them move. Earlier moving glass reflections and the visible pause control were removed at the user's request. `surface-motion.js` starts visible gradient surfaces automatically after layout and font loading, and pauses them in hidden tabs or for reduced motion. There is no continuous JavaScript animation loop. Metallic red actions are shared through `cta.css`; `header-state.js` controls the navigation CTA independently.
+
+## Archived factory background
+
 Generated with the built-in image generation tool for Samcon. This conceptual electrical manufacturing hall is not a documentary photograph of an actual Samcon facility.
 
-The user requested a stronger industrial atmosphere and a full-width landing image with text over it. The scene focuses on steel framing, a red gantry crane, machinery, cable ladders and switchgear production, with no landscape or greenery. The image now fills the landing section behind white Roboto headings, Lora supporting copy and the primary project/product actions. The header overlays this image and returns to its standard styling after the hero.
+The earlier factory-background concept focused on steel framing, a red gantry crane, machinery, cable ladders and switchgear production, with no landscape or greenery. Its original composition used a full-height image behind centered text. That treatment has been replaced by the product-led landing page described above.
+
+## Reference navigation and typography, 3 December 2026
+
+The supplied Plasma screenshots informed the compact centered desktop navigation, two-column Products and Company dropdowns, pill actions and centered hero composition. Mobile uses an expandable, independently scrollable navigation panel. Dropdowns support mouse hover, click, keyboard focus, Arrow Down, Escape and outside dismissal.
+
+The public stylesheets linked by [Plasma's homepage](https://www.plasma.org/) identify ABC Arizona Flare Light as the display face, Inter as the main sans-serif, and Perfektta regular/medium as utility faces. Proprietary reference font files were not copied. The site uses its existing licensed Inter asset and the open-source Instrument Serif as the display fallback; a local ABC Arizona Flare Light installation is preferred when available. Instrument Serif's Latin WOFF2 is from Google Fonts, with its SIL Open Font License saved alongside it in `src/static/assets/fonts/INSTRUMENT-SERIF-LICENSE.txt`. To match the reference exactly across devices, add appropriately licensed Arizona webfont files to the existing font-face declaration.
 
 Final web assets: `src/static/assets/home-atmosphere.webp` (1774 × 887) and `src/static/assets/home-atmosphere-960.webp` (960 × 480). The source PNG remains in the image tool's library. WebP encoding changes delivery format only.
 

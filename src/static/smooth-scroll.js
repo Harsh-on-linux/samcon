@@ -2,7 +2,7 @@
   if (!window.Lenis) return;
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileMenu = matchMedia('(max-width: 51.99rem)');
+  const mobileMenu = matchMedia('(max-width: 59.99rem)');
   const navigation = document.getElementById('site-nav');
   const dialogs = [...document.querySelectorAll('dialog')];
   let scroller = null;

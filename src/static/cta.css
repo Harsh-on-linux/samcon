@@ -1,0 +1,82 @@
+/* One polished red material for actions; navigation and utility controls keep their own UI. */
+:root {
+  --cta-metal-highlight: #c84b58;
+  --cta-metal-face: #b72539;
+  --cta-metal-core: #94172a;
+  --cta-metal-reflection: #ac2136;
+  --cta-metal-rim: #c34d5a;
+  --cta-metal-border: #9e2033;
+  --cta-metal-foreground: #fff;
+  --cta-metal-focus: #a71930;
+  --cta-metal-gradient: linear-gradient(160deg,
+    var(--cta-metal-highlight) 0%,
+    var(--cta-metal-face) 24%,
+    var(--cta-metal-core) 53%,
+    var(--cta-metal-reflection) 77%,
+    var(--cta-metal-rim) 100%);
+  --cta-metal-gradient-hover: linear-gradient(160deg,
+    #c84b58 0%, #c03648 23%, #a81830 52%, #b52a3e 77%, #c34d5a 100%);
+  --cta-metal-shadow: inset 0 1px 0 #ffffff8f,
+    inset 0 -1px 0 #ffb6c263,
+    0 .3rem .9rem #8d14221f;
+  --cta-metal-shadow-hover: inset 0 1px 0 #ffffffb3,
+    inset 0 -1px 0 #ffc0cb80,
+    0 .4rem 1rem #8d14222e;
+}
+
+.button,
+.header-quote,
+.nav-feature a,
+.site-footer .footer-cta {
+  border: 1px solid var(--cta-metal-border);
+  border-radius: 3rem;
+  background: var(--cta-metal-gradient);
+  color: var(--cta-metal-foreground);
+  box-shadow: var(--cta-metal-shadow);
+  text-decoration: none;
+  text-shadow: 0 1px 0 #5f0d232b;
+  transition: background 180ms, border-color 180ms, box-shadow 180ms,
+    color 180ms, opacity 180ms, transform 180ms, visibility 180ms;
+}
+
+.button:is(:hover, :focus-visible),
+.header-quote:is(:hover, :focus-visible),
+.nav-feature a:is(:hover, :focus-visible),
+.site-footer .footer-cta:is(:hover, :focus-visible) {
+  background: var(--cta-metal-gradient-hover);
+  border-color: #aa273a;
+  color: var(--cta-metal-foreground);
+  box-shadow: var(--cta-metal-shadow-hover);
+  text-decoration: none;
+  filter: none;
+}
+
+.button:focus-visible,
+.header-quote:focus-visible,
+.nav-feature a:focus-visible,
+.site-footer .footer-cta:focus-visible {
+  outline: 2px solid var(--cta-metal-focus);
+  outline-offset: 4px;
+}
+
+.button:active,
+.header-quote:active,
+.nav-feature a:active,
+.site-footer .footer-cta:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px #650c2738, inset 0 -1px 0 #ffb6c263;
+}
+
+.button:is(:disabled, [aria-disabled='true']),
+.header-quote[aria-disabled='true'],
+.nav-feature a[aria-disabled='true'] {
+  opacity: .55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .header-quote, .nav-feature a, .site-footer .footer-cta { transition: none; }
+  .button:active, .header-quote:active, .nav-feature a:active, .site-footer .footer-cta:active { transform: none; }
+}

@@ -1,0 +1,217 @@
+/* Shared content frame. Navigation has its own compact, scroll-aware treatment. */
+.site-content .frame { max-width: 90rem; }
+
+.home-page main { --section: clamp(5rem, 9vw, 8rem); color: #202a38; }
+.home-page main .button { border-radius: 3rem; min-height: 3.25rem; font-size: .9375rem; }
+.home-page main .text-link { font-size: .9375rem; }
+.eyebrow { margin-bottom: 1.35rem; font: 500 .875rem/1.5 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.home-page main h2 { font-size: clamp(2.75rem, 4.4vw, 4.75rem); line-height: 1.06; }
+.home-page .section-heading--split { align-items: end; }
+.home-page .section-heading--split > .lead { font-size: 1rem; line-height: 1.75; max-width: 38ch; }
+
+/* A composed industrial stage: live typography and colour behind a genuine alpha cutout. */
+.landing.component-hero { display: block; min-height: 0; margin-top: 0; padding: 0; overflow: clip; color: #15243a; background: #e9eef3; }
+.component-hero::after { display: none; }
+.component-hero__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 6rem); row-gap: 2rem; min-height: 100svh; padding-bottom: 1.75rem; }
+.component-hero__copy { position: relative; grid-column: 1; grid-row: 1; z-index: 3; align-self: center; max-width: 36rem; padding-block: 1.5rem; }
+.component-hero__heading { width: 100%; }
+.component-hero h1 { max-width: none; margin: 0; color: #15243a; font: 500 clamp(2.5rem, 4.7vw, 5.25rem)/.99 var(--body); letter-spacing: -.06em; text-transform: uppercase; }
+.component-hero h1 > span { color: var(--blue); }
+.component-hero__intro { margin-top: 1.75rem; }
+.component-hero__intro > p { max-width: 35ch; color: #4b5c70; font-size: .9375rem; line-height: 1.7; }
+.component-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.5rem; }
+.component-hero .button--metal { position: relative; isolation: isolate; gap: 1.5rem; min-height: 3.5rem; padding: .9rem 1.5rem; font-weight: 600; text-decoration: none; }
+.component-hero .button--metal > span { font-size: 1.2rem; font-weight: 400; }
+.component-hero__explore { display: inline-flex; align-items: center; gap: 1.75rem; min-height: 2.75rem; color: #273f61; font-size: .875rem; text-decoration: none; }
+.component-hero__explore:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .4em; }
+.component-hero__explore > span { font-size: 1.2rem; }
+.component-hero__backdrop { position: relative; grid-column: 2; grid-row: 1; z-index: 0; align-self: stretch; pointer-events: none; user-select: none; color: #ffffffb3; font: 600 clamp(7rem, 13vw, 17rem)/.82 var(--body); letter-spacing: -.085em; }
+.component-hero__backdrop > span { position: absolute; white-space: nowrap; }
+.component-hero__backdrop > span:first-child { top: 12%; left: -9%; }
+.component-hero__backdrop > span:last-child { right: -8%; bottom: 13%; }
+.component-hero__object { position: relative; grid-column: 2; grid-row: 1; z-index: 2; align-self: center; justify-self: center; width: 100%; max-width: 32rem; pointer-events: none; }
+.component-hero__object img { width: 100%; height: clamp(22rem, 36vw, 30rem); object-fit: contain; filter: drop-shadow(.75rem 1rem 1rem #1c365820); }
+.component-hero__location { position: relative; grid-column: 1 / -1; grid-row: 2; z-index: 3; justify-self: end; color: #4f6179; font-size: .6875rem; line-height: 1.6; }
+.component-hero :focus-visible { outline-color: var(--blue); }
+
+/* A continuous, scroll-responsive line of verified project-reference marks. */
+.client-marquee { padding-block: 2rem 1.5rem; border-block: 1px solid #e1e6ed; background: #fff; }
+.marquee-heading, .marquee-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.marquee-heading .eyebrow { margin: 0; color: #526071; font-size: .8125rem; }
+[data-marquee-toggle] { border: 0; border-bottom: 1px solid #b8c5d8; border-radius: 0; background: transparent; min-height: 2.75rem; padding: .4rem 0; color: #53647c; font-size: .875rem; }
+.marquee-window { overflow: hidden; margin-block: 1.25rem; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; width: 100%; }
+.marquee-group { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; flex: 0 0 auto; width: 100%; list-style: none; padding: 0; margin: 0; gap: 1rem 0; }
+.marquee-group[aria-hidden='true'] { display: none; }
+.marquee-ready .marquee-track { will-change: transform; }
+.marquee-ready .marquee-group { flex-wrap: nowrap; width: max-content; min-width: 100%; padding-right: 2rem; }
+.marquee-ready .marquee-group[aria-hidden='true'] { display: flex; }
+.client-mark { flex: 0 0 clamp(12rem, 19vw, 18rem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; min-height: 8rem; text-align: center; }
+.client-mark > div { display: grid; place-items: center; height: 4.25rem; min-width: 8rem; }
+.client-mark img { width: auto; height: auto; max-width: 7.5rem; max-height: 3.75rem; object-fit: contain; }
+.client-mark--essar > div { background: #172a42; padding: .75rem; border-radius: .2rem; }
+.client-mark--essar img { max-width: 6.5rem; }
+.client-mark span { color: #4f5d70; font-size: .875rem; line-height: 1.4; }
+.marquee-caption { color: #758092; font-size: .8125rem; }
+.marquee-caption a { color: #52647c; text-underline-offset: .35em; min-height: 2.75rem; display: inline-flex; align-items: center; }
+
+/* Editorial introduction: generous copy and a compact process baseline. */
+.home-page .company-overview { gap: 3rem 6rem; align-items: start; }
+.home-page .company-overview h2 { max-width: 20ch; }
+.home-page .company-overview .lead { color: #293b54; font-size: 1.25rem; line-height: 1.65; }
+.overview-copy { max-width: 49ch; margin-top: 1.25rem; color: #647083; font-size: 1rem; line-height: 1.8; }
+.overview-principles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-top: 2rem; border-top: 1px solid #dee5ee; font-size: .9375rem; color: #52647b; }
+.overview-principles span { padding-left: 1rem; border-left: 2px solid var(--red); }
+
+/* A fluted-glass range introduction and a warm, precise product directory. */
+.home-page .panel-range { padding-block: 0 clamp(4rem, 6vw, 6rem); background: #edf2f7; }
+.range-stage { position: relative; isolation: isolate; overflow: hidden; min-height: 33rem; padding-block: clamp(4rem, 6vw, 6rem) 8rem; background: #245c9c; }
+.range-stage__copy { position: relative; z-index: 1; text-align: center; }
+.range-stage__copy .eyebrow { color: #dcecff; font-size: .75rem; letter-spacing: .13em; margin-bottom: 1.5rem; }
+.home-page .range-stage__copy h2 { max-width: 23ch; margin-inline: auto; color: #fff; font: 350 clamp(2.75rem, 4.5vw, 4.75rem)/1.08 var(--body); letter-spacing: -.045em; }
+.range-stage__copy > p:last-child { margin: 1.5rem auto 0; max-width: 55ch; color: #eaf4ff; font-size: .9375rem; line-height: 1.7; }
+.range-directory-shell { position: relative; z-index: 1; margin-top: -4rem; padding: clamp(1.5rem, 3.6vw, 3.25rem); border: 1px solid #e2e8ee; border-radius: .75rem; background: #fffefa; box-shadow: 0 1.5rem 3rem #18395d0b; }
+.range-directory-intro { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid #dde5eb; }
+.range-directory-intro > p { color: #65788c; font-size: .6875rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.range-directory-intro > a { display: inline-flex; align-items: center; gap: 1.5rem; min-height: 2.75rem; color: #264c77; font-size: .8125rem; text-decoration: none; }
+.range-directory-intro > a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.home-page .range-directory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.home-page .range-row { padding-top: 0; border: 0; }
+.home-page .range-row + .range-row { margin-top: 0; }
+.home-page .range-category { display: block; min-height: 10.25rem; padding-bottom: 1.5rem; }
+.range-category-index { display: block; margin-bottom: .8rem; color: #8c9eae; font-size: .6875rem; line-height: 1.4; letter-spacing: .08em; }
+.home-page .range-category h3 { max-width: none; font: 600 .9375rem/1.4 var(--body); color: #243e64; }
+.home-page .range-category h3 a { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.range-category h3 a > span { color: #728ba4; font-size: .875rem; font-weight: 400; }
+.home-page .range-category p { margin-top: .75rem; font-size: .875rem; line-height: 1.7; max-width: 32ch; color: #647587; }
+.home-page .range-row li { border-color: #dce4eb; }
+.home-page .range-row a[data-product-preview] { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.5rem; padding: 1.1rem .4rem; font-size: clamp(1.5rem, 1.9vw, 1.9rem); line-height: 1.2; }
+.home-page .range-row a[data-product-preview]::after { content: '↗'; flex-shrink: 0; color: #869aaf; font: 400 .9rem/1 var(--body); }
+.home-page .range-row a[data-product-preview] > .frame { width: auto; max-width: none; margin: 0; }
+.home-page .range-row a[data-product-preview]:is(:hover, :focus-visible, [aria-describedby]) { background: #eef3f7; color: #94172a; }
+.range-directory-footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 2.75rem; padding-top: 1.75rem; border-top: 1px solid #dde5eb; }
+.range-directory-footer > p { max-width: 51ch; color: #647587; font-size: .8125rem; line-height: 1.7; }
+.range-directory-footer .button { flex-shrink: 0; }
+
+/* A full-width manufacturing section with real workshop photographs. */
+.home-page .manufacturing-band { margin-top: 0; background: #112c50; }
+.home-page .manufacturing-inner { grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 6vw, 7rem); padding-block: clamp(4rem, 7vw, 7rem); }
+.home-page .manufacturing-intro { position: static; }
+.home-page .manufacturing-intro .eyebrow { color: #a8c2e8; }
+.home-page .manufacturing-lead { max-width: 33ch; color: #bbcbe0; font-size: 1rem; line-height: 1.8; }
+.home-page .process-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; }
+.home-page .process-step { border: 0; padding: 0; }
+.home-page .process-step > .factory-photo { width: 100%; margin-top: 0; margin-bottom: 1.5rem; }
+.home-page .process-step .factory-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.home-page .process-step .factory-photo figcaption { display: none; }
+.home-page .process-step h3 { font: 500 1.125rem/1.4 var(--body); }
+.home-page .process-step p { font-size: .9375rem; line-height: 1.75; color: #bbcbe0; }
+.home-page .process-step--quality { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-top: 2rem; border-top: 1px solid #ffffff29; }
+.home-page .process-step--quality .text-link { margin: 0; flex-shrink: 0; }
+
+/* Applications: an airy horizontal set of sector descriptions. */
+.home-page .industry-section { margin-top: 0; padding-block: clamp(4rem, 7vw, 7rem); background: #fff; }
+.home-page .industry-section .section-heading { padding-bottom: 1.5rem; margin-bottom: .5rem; }
+.home-page .industry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.home-page .industry-grid article { padding-block: 1.5rem 0; border-top: 1px solid #cbd5e3; }
+.home-page .industry-grid h3 { font: 500 1.125rem/1.45 var(--body); max-width: 19ch; }
+.home-page .industry-grid p { font-size: .9375rem; line-height: 1.75; }
+.home-page .industry-links { flex-direction: column; align-items: start; gap: .65rem; }
+.home-page .industry-links .text-link { font-size: .875rem; }
+
+/* Project evidence: photographic feature rather than another logo-card grid. */
+.home-page .home-projects { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(3rem, 7vw, 8rem); padding-top: clamp(3rem, 5vw, 5rem); border-top: 1px solid #dce3ed; margin-top: 0; }
+.project-showcase { padding: 2rem; background: #f2f5f9; }
+.project-showcase .factory-photo { width: 100%; }
+.project-showcase img { width: 100%; object-fit: contain; aspect-ratio: 1; mix-blend-mode: multiply; }
+.project-showcase figcaption { display: none; }
+.project-showcase > span { display: block; padding-top: 1rem; color: #6e7b8d; font-size: .8125rem; }
+.project-story .lead { margin-top: 1.5rem; font-size: 1rem; line-height: 1.8; }
+.project-name-list { margin-block: 2rem; }
+.project-name-list > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid #dce3ed; font-size: .9375rem; }
+.project-name-list dt { font-weight: 500; }
+.project-name-list dd { color: #6d798a; font-size: .875rem; }
+.home-page .enquiry-brief { padding: clamp(2rem, 5vw, 5rem); border: 1px solid #d5e1f0; border-top: 3px solid var(--blue); background: #f0f5fc; gap: 4rem; }
+.home-page .enquiry-brief h2 { font-size: clamp(2.6rem, 4vw, 4.25rem); }
+.home-page .enquiry-brief .lead { font-size: 1rem; line-height: 1.8; }
+.home-page .brief-details h3 { font: 600 1rem/1.4 var(--body); }
+.home-page .brief-details li { font-size: .9375rem; border-color: #d2ddec; }
+
+@media (max-width: 70rem) {
+  .component-hero__object img { height: clamp(19rem, 32vw, 25rem); }
+  .home-page .company-overview { gap: 3rem; }
+  .home-page .industry-grid { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  .home-page .manufacturing-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .home-page .manufacturing-intro { max-width: 44rem; }
+  .home-page .manufacturing-lead { max-width: 52ch; }
+}
+@media (max-width: 59.99rem) {
+  .header-inner { min-height: 5rem; }
+  .component-hero__actions { gap: .5rem 1rem; }
+  .component-hero .button--metal { gap: 1rem; padding-inline: 1.1rem; }
+}
+@media (max-width: 51.99rem) {
+  .header-inner { min-height: 4.75rem; }
+  .home-page .company-overview { grid-template-columns: 1fr; gap: 2rem; }
+  .overview-principles { gap: 1rem; }
+  .home-page .range-directory { grid-template-columns: 1fr; gap: 2.5rem; }
+  .home-page .range-category { min-height: 0; padding-bottom: 1.5rem; }
+  .home-page .range-category p { max-width: 48ch; }
+  .home-page .range-row a[data-product-preview] { font-size: 1.75rem; }
+  .home-page .home-projects { grid-template-columns: 1fr; gap: 2.5rem; }
+  .project-showcase { max-width: 36rem; width: 100%; margin-inline: auto; }
+  .home-page .enquiry-brief { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 47.99rem) {
+  .component-hero__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 1.25rem; padding-bottom: 1.5rem; }
+  .component-hero__copy { grid-column: 1; grid-row: 1; max-width: 36rem; padding-block: .5rem 0; }
+  .component-hero h1 { font-size: clamp(2.25rem, 8.6vw, 3.5rem); }
+  .component-hero__intro { margin-top: 1.25rem; }
+  .component-hero__intro > p { font-size: .875rem; max-width: 40ch; }
+  .component-hero__actions { margin-top: 1.25rem; }
+  .component-hero__object { grid-column: 1; grid-row: 2; max-width: 24rem; }
+  .component-hero__object img { height: clamp(15rem, 62vw, 17rem); }
+  .component-hero__backdrop { grid-column: 1; grid-row: 2; font-size: clamp(6rem, 23vw, 10rem); }
+  .component-hero__backdrop > span:first-child { top: 5%; left: 0; }
+  .component-hero__backdrop > span:last-child { right: 0; bottom: 14%; }
+  .component-hero__location { grid-row: 3; }
+}
+@media (max-width: 37.99rem) {
+  .component-hero__actions { align-items: start; flex-direction: column; gap: .5rem; }
+  .component-hero .button--metal { min-height: 3.5rem; width: 100%; justify-content: space-between; }
+  .component-hero__explore { min-height: 2.75rem; padding-inline: .25rem; gap: 1.25rem; }
+  .marquee-heading { align-items: center; }
+  .marquee-heading .eyebrow { font-size: .75rem; letter-spacing: .04em; }
+  .client-mark { flex-basis: 11.5rem; }
+  .marquee-caption { display: block; font-size: .8125rem; }
+  .home-page main h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .home-page .section-heading--split { gap: 1.5rem; }
+  .home-page .company-overview .lead { font-size: 1.125rem; }
+  .overview-principles { grid-template-columns: 1fr; gap: 1.25rem; }
+  .range-stage { min-height: 27rem; padding-block: 3.5rem 7rem; }
+  .range-stage__copy .eyebrow { margin-bottom: 1.25rem; font-size: .625rem; }
+  .home-page .range-stage__copy h2 { font-size: clamp(2rem, 8.4vw, 3rem); }
+  .range-stage__copy > p:last-child { max-width: 31ch; font-size: .8125rem; margin-top: 1.25rem; }
+  .range-stage__copy > p:last-child br { display: none; }
+  .range-directory-shell { margin-top: -3rem; padding: 1.25rem; border-radius: .5rem; }
+  .range-directory-intro { margin-bottom: 1.5rem; padding-bottom: 1rem; }
+  .range-directory-intro > p { max-width: 13ch; line-height: 1.6; }
+  .range-directory-intro > a { font-size: .75rem; gap: .6rem; }
+  .home-page .range-category p { margin-top: .6rem; max-width: none; }
+  .home-page .range-row a[data-product-preview] { font-size: clamp(1.35rem, 6vw, 1.7rem); }
+  .range-directory-footer { display: block; margin-top: 2rem; padding-top: 1.5rem; }
+  .range-directory-footer .button { width: 100%; margin-top: 1.25rem; }
+  .home-page .process-list { grid-template-columns: 1fr; gap: 2rem; }
+  .home-page .process-step--quality { display: block; }
+  .home-page .process-step--quality .text-link { margin-top: 1.5rem; }
+  .home-page .industry-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .home-page .industry-grid h3 { max-width: none; }
+  .project-showcase { padding: 1.25rem; }
+  .project-name-list > div { display: block; }
+  .project-name-list dd { margin-top: .25rem; }
+  .home-page .enquiry-brief { padding: 2rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-window { mask-image: none; }
+  .marquee-track { transform: none !important; }
+}

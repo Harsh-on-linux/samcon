@@ -10,6 +10,7 @@ if (header && 'ResizeObserver' in window) {
 function setMenu(open) {
   menu.toggleAttribute('data-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (!open) closeNavigationDropdowns();
 }
 
 if (header && menuToggle && menu) {
@@ -31,8 +32,69 @@ if (header && menuToggle && menu) {
     if (menu.hasAttribute('data-open') && !header.contains(event.target)) setMenu(false);
   });
 
-  matchMedia('(min-width: 52rem)').addEventListener('change', () => setMenu(false));
+  matchMedia('(min-width: 60rem)').addEventListener('change', () => setMenu(false));
 }
+
+const navItems = [...document.querySelectorAll('[data-nav-item]')];
+const desktopDropdowns = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 60rem)');
+let navCloseTimer;
+
+function closeNavigationDropdowns(except = null) {
+  clearTimeout(navCloseTimer);
+  for (const item of navItems) {
+    if (item === except) continue;
+    item.querySelector('[data-nav-trigger]').setAttribute('aria-expanded', 'false');
+    item.querySelector('[data-nav-dropdown]').hidden = true;
+  }
+}
+
+for (const item of navItems) {
+  const trigger = item.querySelector('[data-nav-trigger]');
+  const dropdown = item.querySelector('[data-nav-dropdown]');
+  let openedByHover = false;
+  const open = (hover = false) => {
+    closeNavigationDropdowns(item);
+    openedByHover = hover;
+    dropdown.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+  };
+  trigger.addEventListener('click', () => {
+    if (trigger.getAttribute('aria-expanded') === 'true' && openedByHover) openedByHover = false;
+    else if (trigger.getAttribute('aria-expanded') === 'true') closeNavigationDropdowns();
+    else open();
+  });
+  item.addEventListener('pointerenter', event => {
+    if (desktopDropdowns.matches && event.pointerType === 'mouse') open(true);
+  });
+  item.addEventListener('pointerleave', () => {
+    if (desktopDropdowns.matches) navCloseTimer = setTimeout(closeNavigationDropdowns, 160);
+  });
+  item.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!item.contains(document.activeElement)) {
+        trigger.setAttribute('aria-expanded', 'false');
+        dropdown.hidden = true;
+      }
+    }, 0);
+  });
+  item.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && event.target === trigger) {
+      event.preventDefault();
+      open();
+      dropdown.querySelector('a').focus();
+    }
+    if (event.key === 'Escape' && !dropdown.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeNavigationDropdowns();
+      trigger.focus();
+    }
+  });
+}
+document.addEventListener('click', event => {
+  if (!navItems.some(item => item.contains(event.target))) closeNavigationDropdowns();
+});
+desktopDropdowns.addEventListener('change', () => closeNavigationDropdowns());
 
 const brandIntro = document.querySelector('[data-brand-intro]');
 const page = document.documentElement;
@@ -79,7 +141,7 @@ if (brandIntro && page.classList.contains('brand-intro')) {
 }
 
 const homeHero = document.querySelector('.home-page .landing');
-if (homeHero && header) {
+if (homeHero?.hasAttribute('data-overlay-header') && header) {
   function updateHeroHeader() {
     header.toggleAttribute('data-over-hero', homeHero.getBoundingClientRect().bottom > header.offsetHeight + 16);
   }
@@ -423,6 +485,8 @@ if (productPreview && previewTriggers.length) {
   let lastFrame = 0;
   let imageRequest = 0;
   let displayedImage = images[0];
+  let pointerPosition = null;
+  let hoverFrame = null;
 
   function unlinkPreview(trigger) {
     if (!trigger) return;
@@ -549,6 +613,7 @@ if (productPreview && previewTriggers.length) {
     trigger.addEventListener('pointerenter', event => {
       if (finePointer.matches && !smallViewport.matches && event.pointerType === 'mouse') {
         inputMode = 'mouse';
+        pointerPosition = { clientX: event.clientX, clientY: event.clientY };
         openPreview(trigger, event);
       }
     });
@@ -562,7 +627,7 @@ if (productPreview && previewTriggers.length) {
       if (event.pointerType !== 'mouse' || !finePointer.matches || smallViewport.matches) return;
       clearTimeout(closeTimer);
       closeTimer = setTimeout(() => {
-        if (inputMode !== 'keyboard') closePreview();
+        if (inputMode !== 'keyboard' && activeTrigger === trigger) closePreview();
       }, 100);
     });
     trigger.addEventListener('focus', () => {
@@ -582,7 +647,19 @@ if (productPreview && previewTriggers.length) {
       }
     });
   }
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    inputMode = 'mouse';
+    pointerPosition = { clientX: event.clientX, clientY: event.clientY };
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => {
+    pointerPosition = null;
+    if (inputMode === 'mouse' && activeTrigger) closePreview();
+  });
   document.addEventListener('pointerdown', event => {
+    inputMode = event.pointerType;
+    pointerPosition = event.pointerType === 'mouse'
+      ? { clientX: event.clientX, clientY: event.clientY } : null;
     if (activeTrigger && !activeTrigger.contains(event.target)) closePreview();
   });
   document.addEventListener('keydown', event => {
@@ -593,8 +670,21 @@ if (productPreview && previewTriggers.length) {
     }
   }, { capture: true });
   window.addEventListener('scroll', () => {
-    if (inputMode === 'keyboard' && activeTrigger?.contains(document.activeElement)) positionPreview(activeTrigger);
-    else if (activeTrigger) closePreview();
+    if (hoverFrame !== null) return;
+    // Scrolling can move a new product under a stationary pointer without pointerenter.
+    hoverFrame = requestAnimationFrame(() => {
+      hoverFrame = null;
+      if (inputMode === 'keyboard' && activeTrigger?.contains(document.activeElement)) {
+        positionPreview(activeTrigger);
+      } else if (inputMode === 'mouse' && finePointer.matches && !smallViewport.matches && pointerPosition) {
+        const trigger = document.elementFromPoint(pointerPosition.clientX, pointerPosition.clientY)
+          ?.closest('.home-page a[data-product-preview]');
+        if (trigger) {
+          clearTimeout(closeTimer);
+          if (activeTrigger !== trigger) openPreview(trigger, pointerPosition);
+        } else if (activeTrigger) closePreview();
+      } else if (activeTrigger) closePreview();
+    });
   }, { passive: true });
   window.addEventListener('resize', () => closePreview(), { passive: true });
   finePointer.addEventListener('change', () => closePreview());
